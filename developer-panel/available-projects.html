@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Work - DevSeva</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="developer-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>DevSeva</span>
+                </div>
+                <small>Developer Service Platform</small>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="projects.html" class="nav-item">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>My Projects</span>
+                </a>
+                <a href="available-projects.html" class="nav-item active">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Find Work</span>
+                </a>
+                <a href="earnings.html" class="nav-item">
+                    <i class="fas fa-rupee-sign"></i>
+                    <span>Earnings</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="skills.html" class="nav-item">
+                    <i class="fas fa-tools"></i>
+                    <span>Skills</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer">
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="sidebarUserName">Developer</span>
+                        <span class="user-role">Full Stack Developer</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Find Work</h1>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn-notification">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">5</span>
+                        </button>
+                        <div class="user-dropdown">
+                            <div class="current-user">
+                                <span id="headerUserName">Developer User</span>
+                                <div class="user-avatar small">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer">
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Available Projects Content -->
+            <main class="dashboard-content">
+                <!-- Page Header -->
+                <div class="page-header">
+                    <div class="header-content">
+                        <h2>Available Projects</h2>
+                        <p>Find projects that match your skills and start working</p>
+                    </div>
+                    <div class="header-stats">
+                        <div class="stat-badge">
+                            <i class="fas fa-briefcase"></i>
+                            <span id="projectsCount">0</span> Projects Available
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="filters-section expanded">
+                    <div class="search-group large">
+                        <input type="text" id="projectSearch" placeholder="Search projects by title, description, or technology...">
+                        <i class="fas fa-search"></i>
+                    </div>
+
+                    <div class="filter-row">
+                        <div class="filter-group">
+                            <label>Category</label>
+                            <select id="categoryFilter">
+                                <option value="all">All Categories</option>
+                                <option value="web-development">Web Development</option>
+                                <option value="mobile-app">Mobile App</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="api">API Development</option>
+                                <option value="database">Database</option>
+                                <option value="ui-ux">UI/UX Design</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Budget Range</label>
+                            <select id="budgetFilter">
+                                <option value="all">Any Budget</option>
+                                <option value="0-10000">₹0 - ₹10,000</option>
+                                <option value="10000-50000">₹10,000 - ₹50,000</option>
+                                <option value="50000-100000">₹50,000 - ₹1,00,000</option>
+                                <option value="100000+">₹1,00,000+</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Duration</label>
+                            <select id="durationFilter">
+                                <option value="all">Any Duration</option>
+                                <option value="1-4">1-4 weeks</option>
+                                <option value="4-12">1-3 months</option>
+                                <option value="12+">3+ months</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Skills Match</label>
+                            <select id="skillsFilter">
+                                <option value="all">All Projects</option>
+                                <option value="matched">Matches My Skills</option>
+                                <option value="high-demand">High Demand</option>
+                            </select>
+                        </div>
+
+                        <button class="btn-secondary" onclick="availableProjects.clearFilters()">
+                            <i class="fas fa-times"></i>
+                            Clear Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div class="projects-grid detailed" id="projectsGrid">
+                    <!-- Projects will be loaded here -->
+                </div>
+
+                <!-- Load More -->
+                <div class="load-more" id="loadMoreSection">
+                    <button class="btn-secondary" id="loadMoreBtn" onclick="availableProjects.loadMore()">
+                        <i class="fas fa-redo"></i>
+                        Load More Projects
+                    </button>
+                </div>
+
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>No Projects Found</h3>
+                    <p>We couldn't find any projects matching your criteria. Try adjusting your filters or check back later.</p>
+                    <button class="btn-primary" onclick="availableProjects.clearFilters()">
+                        <i class="fas fa-times"></i>
+                        Clear All Filters
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Project Details Modal -->
+    <div id="projectModal" class="modal large">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Project Details</h3>
+                <span class="close" onclick="availableProjects.closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="projectModalContent">
+                <!-- Project details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/available-projects.js"></script>
+</body>
+</html>

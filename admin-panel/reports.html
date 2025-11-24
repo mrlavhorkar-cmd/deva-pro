@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-code"></i>
+                <h2>DevService Admin</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="projects.html" class="nav-item">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="reports.html" class="nav-item active">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Reports</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user-shield"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1>Reports & Analytics</h1>
+                    <p>Comprehensive platform analytics and reporting</p>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn-notification">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">2</span>
+                        </button>
+                        <div class="user-info">
+                            <span id="userName">Admin User</span>
+                            <div class="user-avatar">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Reports Content -->
+            <div class="content">
+                <!-- Reports Header -->
+                <div class="page-header">
+                    <div class="header-left">
+                        <h2>Platform Analytics</h2>
+                        <p>Last updated: <span id="lastUpdated">Just now</span></p>
+                    </div>
+                    <div class="header-actions">
+                        <div class="date-range-selector">
+                            <select id="reportPeriod" onchange="updateReports()">
+                                <option value="7d">Last 7 Days</option>
+                                <option value="30d" selected>Last 30 Days</option>
+                                <option value="90d">Last 90 Days</option>
+                                <option value="1y">Last Year</option>
+                                <option value="custom">Custom Range</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" onclick="generateReport()">
+                            <i class="fas fa-file-export"></i>
+                            Export Report
+                        </button>
+                        <button class="btn-secondary" onclick="refreshReports()">
+                            <i class="fas fa-sync-alt"></i>
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Key Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Platform Revenue</h3>
+                            <span class="metric-trend up">+18.2%</span>
+                        </div>
+                        <div class="metric-value">$12,458</div>
+                        <div class="metric-chart mini">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>New Users</h3>
+                            <span class="metric-trend up">+12.5%</span>
+                        </div>
+                        <div class="metric-value">248</div>
+                        <div class="metric-chart mini">
+                            <canvas id="usersChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Active Projects</h3>
+                            <span class="metric-trend up">+8.3%</span>
+                        </div>
+                        <div class="metric-value">156</div>
+                        <div class="metric-chart mini">
+                            <canvas id="projectsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <h3>Completion Rate</h3>
+                            <span class="metric-trend up">+5.7%</span>
+                        </div>
+                        <div class="metric-value">94.2%</div>
+                        <div class="metric-chart mini">
+                            <canvas id="completionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <!-- Revenue Analysis -->
+                    <div class="chart-card large">
+                        <div class="chart-header">
+                            <h3>Revenue Analysis</h3>
+                            <div class="chart-actions">
+                                <button class="btn-chart-action active" data-chart="revenue">Revenue</button>
+                                <button class="btn-chart-action" data-chart="profit">Profit</button>
+                                <button class="btn-chart-action" data-chart="fees">Platform Fees</button>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="revenueAnalysisChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- User Growth -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>User Growth</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="userGrowthChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Project Distribution -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Project Distribution</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="projectDistributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Top Performers -->
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Top Developers</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="topDevelopersChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detailed Reports -->
+                <div class="reports-section">
+                    <div class="section-header">
+                        <h2>Detailed Reports</h2>
+                        <div class="report-actions">
+                            <button class="btn-secondary" onclick="generateFinancialReport()">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                Financial Report
+                            </button>
+                            <button class="btn-secondary" onclick="generateUserReport()">
+                                <i class="fas fa-users"></i>
+                                User Report
+                            </button>
+                            <button class="btn-secondary" onclick="generateProjectReport()">
+                                <i class="fas fa-project-diagram"></i>
+                                Project Report
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Report Tables -->
+                    <div class="report-tabs">
+                        <div class="tab-headers">
+                            <button class="tab-header active" onclick="openReportTab('financial')">
+                                Financial Overview
+                            </button>
+                            <button class="tab-header" onclick="openReportTab('user')">
+                                User Analytics
+                            </button>
+                            <button class="tab-header" onclick="openReportTab('project')">
+                                Project Analytics
+                            </button>
+                            <button class="tab-header" onclick="openReportTab('performance')">
+                                Performance Metrics
+                            </button>
+                        </div>
+
+                        <div class="tab-content active" id="financial-tab">
+                            <div class="report-table">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Period</th>
+                                            <th>Revenue</th>
+                                            <th>Platform Fees</th>
+                                            <th>Net Profit</th>
+                                            <th>Growth</th>
+                                            <th>Avg. Project Value</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="financialTable">
+                                        <!-- Financial data will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="user-tab">
+                            <div class="report-table">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>User Type</th>
+                                            <th>New Users</th>
+                                            <th>Active Users</th>
+                                            <th>Retention Rate</th>
+                                            <th>Avg. Projects</th>
+                                            <th>Revenue/User</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="userAnalyticsTable">
+                                        <!-- User analytics data will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="project-tab">
+                            <div class="report-table">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Category</th>
+                                            <th>Total Projects</th>
+                                            <th>Completed</th>
+                                            <th>Avg. Duration</th>
+                                            <th>Avg. Budget</th>
+                                            <th>Success Rate</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="projectAnalyticsTable">
+                                        <!-- Project analytics data will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-content" id="performance-tab">
+                            <div class="report-table">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Metric</th>
+                                            <th>Current</th>
+                                            <th>Previous</th>
+                                            <th>Change</th>
+                                            <th>Target</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="performanceTable">
+                                        <!-- Performance data will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Insights -->
+                <div class="insights-section">
+                    <div class="section-header">
+                        <h2>Quick Insights</h2>
+                    </div>
+                    <div class="insights-grid">
+                        <div class="insight-card positive">
+                            <div class="insight-icon">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div class="insight-content">
+                                <h4>Revenue Growth Strong</h4>
+                                <p>Platform revenue increased by 18.2% compared to last period</p>
+                            </div>
+                        </div>
+                        <div class="insight-card positive">
+                            <div class="insight-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="insight-content">
+                                <h4>User Acquisition Up</h4>
+                                <p>New user registrations increased by 24% this month</p>
+                            </div>
+                        </div>
+                        <div class="insight-card warning">
+                            <div class="insight-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="insight-content">
+                                <h4>Project Completion Rate</h4>
+                                <p>Completion rate dropped by 2.3% - needs attention</p>
+                            </div>
+                        </div>
+                        <div class="insight-card info">
+                            <div class="insight-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="insight-content">
+                                <h4>Top Category</h4>
+                                <p>Web Development projects account for 45% of total revenue</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Generation Modal -->
+    <div id="reportModal" class="modal large">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Generate Custom Report</h3>
+                <span class="close" onclick="closeReportModal()">&times;</span>
+            </div>
+            <form id="reportForm">
+                <div class="modal-body">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="reportType">Report Type</label>
+                            <select id="reportType" required>
+                                <option value="">Select Report Type</option>
+                                <option value="financial">Financial Report</option>
+                                <option value="user">User Analytics</option>
+                                <option value="project">Project Analytics</option>
+                                <option value="performance">Performance Report</option>
+                                <option value="comprehensive">Comprehensive Report</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="reportFormat">Format</label>
+                            <select id="reportFormat" required>
+                                <option value="pdf">PDF</option>
+                                <option value="excel">Excel</option>
+                                <option value="csv">CSV</option>
+                                <option value="html">HTML</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateFrom">From Date</label>
+                            <input type="date" id="dateFrom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dateTo">To Date</label>
+                            <input type="date" id="dateTo" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="reportSections">Include Sections</label>
+                            <div class="checkbox-group">
+                                <label>
+                                    <input type="checkbox" name="sections" value="summary" checked>
+                                    Executive Summary
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="sections" value="financial" checked>
+                                    Financial Data
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="sections" value="users" checked>
+                                    User Analytics
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="sections" value="projects">
+                                    Project Details
+                                </label>
+                                <label>
+                                    <input type="checkbox" name="sections" value="charts">
+                                    Charts & Graphs
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="reportNotes">Additional Notes</label>
+                            <textarea id="reportNotes" rows="3" placeholder="Any additional requirements or notes..."></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeReportModal()">Cancel</button>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-download"></i>
+                        Generate Report
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>

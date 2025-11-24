@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Developers - Client Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="client-container">
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h1>Find Developers</h1>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="clientName">Alex Johnson</span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="client-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+            <a href="projects.html" class="nav-item">
+                <i class="fas fa-project-diagram"></i>
+                My Projects
+            </a>
+            <a href="create-project.html" class="nav-item">
+                <i class="fas fa-plus"></i>
+                Create Project
+            </a>
+            <a href="developers.html" class="nav-item active">
+                <i class="fas fa-search"></i>
+                Find Developers
+            </a>
+            <a href="invoices.html" class="nav-item">
+                <i class="fas fa-file-invoice"></i>
+                Invoices
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                Profile
+            </a>
+        </nav>
+
+        <main class="client-main">
+            <div class="page-header">
+                <div>
+                    <h2>Find Top Developers</h2>
+                    <p style="color: rgba(255,255,255,0.7); margin-top: 0.5rem;">Connect with skilled developers from around the world</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="showSavedDevelopers()">
+                        <i class="fas fa-bookmark"></i>
+                        Saved Developers
+                    </button>
+                </div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="filters-section">
+                <div class="search-group large">
+                    <input type="text" id="developerSearch" placeholder="Search developers by skills, name, technology, or expertise...">
+                    <i class="fas fa-search"></i>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Primary Skills:</label>
+                        <select id="skillsFilter">
+                            <option value="">All Skills</option>
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                            <option value="react">React</option>
+                            <option value="node">Node.js</option>
+                            <option value="vue">Vue.js</option>
+                            <option value="angular">Angular</option>
+                            <option value="php">PHP</option>
+                            <option value="html">HTML/CSS</option>
+                            <option value="mongodb">MongoDB</option>
+                            <option value="mysql">MySQL</option>
+                            <option value="aws">AWS</option>
+                            <option value="docker">Docker</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Experience Level:</label>
+                        <select id="experienceFilter">
+                            <option value="">Any Experience</option>
+                            <option value="0-2">Junior (0-2 years)</option>
+                            <option value="2-5">Mid-Level (2-5 years)</option>
+                            <option value="5-8">Senior (5-8 years)</option>
+                            <option value="8+">Expert (8+ years)</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Hourly Rate:</label>
+                        <select id="rateFilter">
+                            <option value="">Any Rate</option>
+                            <option value="0-25">$0-$25/hr</option>
+                            <option value="25-50">$25-$50/hr</option>
+                            <option value="50-100">$50-$100/hr</option>
+                            <option value="100-150">$100-$150/hr</option>
+                            <option value="150+">$150+/hr</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>Availability:</label>
+                        <select id="availabilityFilter">
+                            <option value="">Any Availability</option>
+                            <option value="full-time">Full Time</option>
+                            <option value="part-time">Part Time</option>
+                            <option value="immediate">Immediate</option>
+                            <option value="1-week">Within 1 Week</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-secondary" onclick="clearFilters()">
+                        <i class="fas fa-times"></i>
+                        Clear All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Developers Grid -->
+            <div class="developers-grid" id="developersContainer">
+                <div class="developer-card" onclick="openDeveloperModal('dev1')">
+                    <div class="developer-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="developer-name">Sarah Chen</div>
+                    <div class="developer-title">Full Stack Developer</div>
+                    <div class="developer-skills">
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">AWS</span>
+                    </div>
+                    <div class="developer-meta">
+                        <span><i class="fas fa-star" style="color: var(--warning);"></i> 4.9/5</span>
+                        <span style="color: var(--success); font-weight: 600;">$65/hr</span>
+                    </div>
+                    <div class="developer-actions">
+                        <button class="btn-primary" onclick="event.stopPropagation(); hireDeveloper('dev1')">
+                            <i class="fas fa-briefcase"></i>
+                            Hire Now
+                        </button>
+                        <button class="btn-secondary" onclick="event.stopPropagation(); saveDeveloper('dev1')">
+                            <i class="fas fa-bookmark"></i>
+                            Save
+                        </button>
+                    </div>
+                </div>
+
+                <div class="developer-card" onclick="openDeveloperModal('dev2')">
+                    <div class="developer-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="developer-name">Marcus Rodriguez</div>
+                    <div class="developer-title">UI/UX Designer & Frontend</div>
+                    <div class="developer-skills">
+                        <span class="skill-tag">Figma</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">TypeScript</span>
+                        <span class="skill-tag">UI/UX</span>
+                    </div>
+                    <div class="developer-meta">
+                        <span><i class="fas fa-star" style="color: var(--warning);"></i> 4.8/5</span>
+                        <span style="color: var(--success); font-weight: 600;">$55/hr</span>
+                    </div>
+                    <div class="developer-actions">
+                        <button class="btn-primary" onclick="event.stopPropagation(); hireDeveloper('dev2')">
+                            <i class="fas fa-briefcase"></i>
+                            Hire Now
+                        </button>
+                        <button class="btn-secondary" onclick="event.stopPropagation(); saveDeveloper('dev2')">
+                            <i class="fas fa-bookmark"></i>
+                            Save
+                        </button>
+                    </div>
+                </div>
+
+                <div class="developer-card" onclick="openDeveloperModal('dev3')">
+                    <div class="developer-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="developer-name">David Kim</div>
+                    <div class="developer-title">Backend Developer</div>
+                    <div class="developer-skills">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Django</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">Docker</span>
+                    </div>
+                    <div class="developer-meta">
+                        <span><i class="fas fa-star" style="color: var(--warning);"></i> 4.7/5</span>
+                        <span style="color: var(--success); font-weight: 600;">$70/hr</span>
+                    </div>
+                    <div class="developer-actions">
+                        <button class="btn-primary" onclick="event.stopPropagation(); hireDeveloper('dev3')">
+                            <i class="fas fa-briefcase"></i>
+                            Hire Now
+                        </button>
+                        <button class="btn-secondary" onclick="event.stopPropagation(); saveDeveloper('dev3')">
+                            <i class="fas fa-bookmark"></i>
+                            Save
+                        </button>
+                    </div>
+                </div>
+
+                <div class="developer-card" onclick="openDeveloperModal('dev4')">
+                    <div class="developer-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="developer-name">Emily Watson</div>
+                    <div class="developer-title">Mobile App Developer</div>
+                    <div class="developer-skills">
+                        <span class="skill-tag">React Native</span>
+                        <span class="skill-tag">iOS</span>
+                        <span class="skill-tag">Android</span>
+                        <span class="skill-tag">Firebase</span>
+                    </div>
+                    <div class="developer-meta">
+                        <span><i class="fas fa-star" style="color: var(--warning);"></i> 4.9/5</span>
+                        <span style="color: var(--success); font-weight: 600;">$75/hr</span>
+                    </div>
+                    <div class="developer-actions">
+                        <button class="btn-primary" onclick="event.stopPropagation(); hireDeveloper('dev4')">
+                            <i class="fas fa-briefcase"></i>
+                            Hire Now
+                        </button>
+                        <button class="btn-secondary" onclick="event.stopPropagation(); saveDeveloper('dev4')">
+                            <i class="fas fa-bookmark"></i>
+                            Save
+                        </button>
+                    </div>
+                </div>
+
+                <div class="developer-card" onclick="openDeveloperModal('dev5')">
+                    <div class="developer-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="developer-name">Alex Thompson</div>
+                    <div class="developer-title">DevOps Engineer</div>
+                    <div class="developer-skills">
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Kubernetes</span>
+                        <span class="skill-tag">Terraform</span>
+                        <span class="skill-tag">CI/CD</span>
+                    </div>
+                    <div class="developer-meta">
+                        <span><i class="fas fa-star" style="color: var(--warning);"></i> 4.8/5</span>
+                        <span style="color: var(--success); font-weight: 600;">$85/hr</span>
+                    </div>
+                    <div class="developer-actions">
+                        <button class="btn-primary" onclick="event.stopPropagation(); hireDeveloper('dev5')">
+                            <i class="fas fa-briefcase"></i>
+                            Hire Now
+                        </button>
+                        <button class="btn-secondary" onclick="event.stopPropagation(); saveDeveloper('dev5')">
+                            <i class="fas fa-bookmark"></i>
+                            Save
+                        </button>
+                    </div>
+                </div>
+
+                <div class="developer-card" onclick="openDeveloperModal('dev6')">
+                    <div class="developer-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="developer-name">Priya Patel</div>
+                    <div class="developer-title">Data Scientist</div>
+                    <div class="developer-skills">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Machine Learning</span>
+                        <span class="skill-tag">TensorFlow</span>
+                        <span class="skill-tag">Data Analysis</span>
+                    </div>
+                    <div class="developer-meta">
+                        <span><i class="fas fa-star" style="color: var(--warning);"></i> 4.9/5</span>
+                        <span style="color: var(--success); font-weight: 600;">$90/hr</span>
+                    </div>
+                    <div class="developer-actions">
+                        <button class="btn-primary" onclick="event.stopPropagation(); hireDeveloper('dev6')">
+                            <i class="fas fa-briefcase"></i>
+                            Hire Now
+                        </button>
+                        <button class="btn-secondary" onclick="event.stopPropagation(); saveDeveloper('dev6')">
+                            <i class="fas fa-bookmark"></i>
+                            Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More -->
+            <div class="load-more">
+                <button class="btn-secondary" id="loadMoreBtn" onclick="loadMoreDevelopers()">
+                    <i class="fas fa-redo"></i>
+                    Load More Developers
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Developer Profile Modal -->
+    <div id="developerModal" class="modal large">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Developer Profile</h3>
+                <span class="close" onclick="closeDeveloperModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="developerModalContent">
+                <!-- Developer details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/developers.js"></script>
+    <script>
+        // Developers functionality
+        const developers = {
+            'dev1': {
+                name: 'Sarah Chen',
+                title: 'Full Stack Developer',
+                rate: '$65/hr',
+                rating: '4.9/5',
+                experience: '6 years',
+                location: 'San Francisco, CA',
+                availability: 'Full Time',
+                skills: ['React', 'Node.js', 'MongoDB', 'AWS', 'TypeScript', 'Express.js'],
+                description: 'Experienced full-stack developer specializing in modern web applications. Passionate about creating scalable and maintainable code.',
+                projects: 47,
+                successRate: '98%',
+                languages: ['English', 'Mandarin'],
+                education: 'BS Computer Science - Stanford University'
+            },
+            'dev2': {
+                name: 'Marcus Rodriguez',
+                title: 'UI/UX Designer & Frontend Developer',
+                rate: '$55/hr',
+                rating: '4.8/5',
+                experience: '5 years',
+                location: 'New York, NY',
+                availability: 'Part Time',
+                skills: ['Figma', 'React', 'TypeScript', 'UI/UX', 'Adobe XD', 'Prototyping'],
+                description: 'Creative UI/UX designer and frontend developer with a strong focus on user-centered design and modern web technologies.',
+                projects: 32,
+                successRate: '96%',
+                languages: ['English', 'Spanish'],
+                education: 'BFA Design - Parsons School of Design'
+            }
+        };
+
+        function openDeveloperModal(devId) {
+            const dev = developers[devId];
+            if (!dev) return;
+
+            const modalContent = document.getElementById('developerModalContent');
+            modalContent.innerHTML = `
+                <div class="profile-header">
+                    <div class="developer-avatar large">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-info">
+                        <h3>${dev.name}</h3>
+                        <div class="developer-title">${dev.title}</div>
+                        <div class="developer-rate">${dev.rate}</div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            ${dev.rating} (128 reviews)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h4>About</h4>
+                    <p>${dev.description}</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="meta-item">
+                        <label>Experience</label>
+                        <span>${dev.experience}</span>
+                    </div>
+                    <div class="meta-item">
+                        <label>Location</label>
+                        <span>${dev.location}</span>
+                    </div>
+                    <div class="meta-item">
+                        <label>Availability</label>
+                        <span>${dev.availability}</span>
+                    </div>
+                    <div class="meta-item">
+                        <label>Success Rate</label>
+                        <span>${dev.successRate}</span>
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h4>Skills & Technologies</h4>
+                    <div class="skills-grid">
+                        ${dev.skills.map(skill => `<span class="skill-tag large">${skill}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div class="profile-section">
+                    <h4>Work History</h4>
+                    <div class="work-history">
+                        <div class="work-item">
+                            <strong>Completed ${dev.projects} projects</strong>
+                            <p>Successfully delivered various web applications, mobile apps, and software solutions for clients worldwide.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-actions">
+                    <button class="btn-primary" onclick="hireDeveloper('${devId}')">
+                        <i class="fas fa-briefcase"></i>
+                        Hire ${dev.name}
+                    </button>
+                    <button class="btn-secondary" onclick="saveDeveloper('${devId}')">
+                        <i class="fas fa-bookmark"></i>
+                        Save Profile
+                    </button>
+                    <button class="btn-secondary" onclick="sendMessage('${devId}')">
+                        <i class="fas fa-envelope"></i>
+                        Send Message
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('developerModal').style.display = 'block';
+        }
+
+        function closeDeveloperModal() {
+            document.getElementById('developerModal').style.display = 'none';
+        }
+
+        function hireDeveloper(devId) {
+            alert(`Initiating hiring process for developer ${developers[devId].name}`);
+            // Redirect to project creation or hiring workflow
+        }
+
+        function saveDeveloper(devId) {
+            alert(`Developer ${developers[devId].name} saved to your favorites!`);
+        }
+
+        function sendMessage(devId) {
+            alert(`Opening chat with ${developers[devId].name}`);
+        }
+
+        function clearFilters() {
+            document.getElementById('developerSearch').value = '';
+            document.getElementById('skillsFilter').value = '';
+            document.getElementById('experienceFilter').value = '';
+            document.getElementById('rateFilter').value = '';
+            document.getElementById('availabilityFilter').value = '';
+            filterDevelopers();
+        }
+
+        function filterDevelopers() {
+            const searchTerm = document.getElementById('developerSearch').value.toLowerCase();
+            const skillFilter = document.getElementById('skillsFilter').value;
+            const experienceFilter = document.getElementById('experienceFilter').value;
+            
+            const developers = document.querySelectorAll('.developer-card');
+            let visibleCount = 0;
+
+            developers.forEach(dev => {
+                const name = dev.querySelector('.developer-name').textContent.toLowerCase();
+                const title = dev.querySelector('.developer-title').textContent.toLowerCase();
+                const skills = Array.from(dev.querySelectorAll('.skill-tag')).map(tag => tag.textContent.toLowerCase());
+                
+                const matchesSearch = !searchTerm || 
+                    name.includes(searchTerm) || 
+                    title.includes(searchTerm) ||
+                    skills.some(skill => skill.includes(searchTerm));
+                
+                const matchesSkill = !skillFilter || skills.includes(skillFilter);
+                
+                if (matchesSearch && matchesSkill) {
+                    dev.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    dev.style.display = 'none';
+                }
+            });
+        }
+
+        function loadMoreDevelopers() {
+            alert('Loading more developers...');
+            // In real implementation, this would fetch more data from API
+        }
+
+        function showSavedDevelopers() {
+            alert('Showing your saved developers...');
+        }
+
+        // Initialize event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('developerSearch').addEventListener('input', filterDevelopers);
+            document.getElementById('skillsFilter').addEventListener('change', filterDevelopers);
+            document.getElementById('experienceFilter').addEventListener('change', filterDevelopers);
+            document.getElementById('rateFilter').addEventListener('change', filterDevelopers);
+            document.getElementById('availabilityFilter').addEventListener('change', filterDevelopers);
+        });
+    </script>
+</body>
+</html>

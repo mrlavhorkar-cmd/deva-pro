@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Dashboard - Developer Service Provider</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="client-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h1>DevService Pro</h1>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="clientName">Alex Johnson</span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="client-nav">
+            <a href="index.html" class="nav-item active">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+            <a href="projects.html" class="nav-item">
+                <i class="fas fa-project-diagram"></i>
+                My Projects
+            </a>
+            <a href="create-project.html" class="nav-item">
+                <i class="fas fa-plus"></i>
+                Create Project
+            </a>
+            <a href="developers.html" class="nav-item">
+                <i class="fas fa-search"></i>
+                Find Developers
+            </a>
+            <a href="invoices.html" class="nav-item">
+                <i class="fas fa-file-invoice"></i>
+                Invoices
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                Profile
+            </a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="client-main">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <div class="welcome-content">
+                    <h2>Welcome back, <span id="welcomeName">Alex</span>! 👋</h2>
+                    <p>Manage your projects and collaborate with top developers worldwide.</p>
+                    <button class="btn-primary" onclick="window.location.href='create-project.html'">
+                        <i class="fas fa-plus"></i>
+                        Create New Project
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalProjects">8</h3>
+                        <p>Total Projects</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-spinner"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="activeProjects">3</h3>
+                        <p>Active Projects</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="completedProjects">4</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalSpent">$12,450</h3>
+                        <p>Total Spent</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Projects -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3>Recent Projects</h3>
+                    <a href="projects.html" class="view-all">
+                        View All
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="projects-grid" id="recentProjects">
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-title">E-commerce Platform</div>
+                            <div class="project-status status-in-progress">In Progress</div>
+                        </div>
+                        <div class="project-description">
+                            Development of a modern e-commerce platform with React, Node.js, and MongoDB integration.
+                        </div>
+                        <div class="project-footer">
+                            <span><i class="fas fa-dollar-sign"></i> $8,500</span>
+                            <span><i class="fas fa-calendar"></i> Dec 15, 2023</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-title">Mobile App UI/UX</div>
+                            <div class="project-status status-completed">Completed</div>
+                        </div>
+                        <div class="project-description">
+                            Complete UI/UX design and prototyping for fitness tracking mobile application.
+                        </div>
+                        <div class="project-footer">
+                            <span><i class="fas fa-dollar-sign"></i> $3,200</span>
+                            <span><i class="fas fa-calendar"></i> Nov 5, 2023</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <div class="project-header">
+                            <div class="project-title">API Integration</div>
+                            <div class="project-status status-pending">Pending</div>
+                        </div>
+                        <div class="project-description">
+                            Integration of payment gateway and shipping APIs into existing e-commerce system.
+                        </div>
+                        <div class="project-footer">
+                            <span><i class="fas fa-dollar-sign"></i> $1,500</span>
+                            <span><i class="fas fa-calendar"></i> Jan 10, 2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Developers -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3>Active Developers</h3>
+                    <a href="developers.html" class="view-all">
+                        Find More
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="developers-grid" id="activeDevelopers">
+                    <div class="developer-card">
+                        <div class="developer-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="developer-name">Sarah Chen</div>
+                        <div class="developer-title">Full Stack Developer</div>
+                        <div class="developer-skills">
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">MongoDB</span>
+                        </div>
+                        <div class="developer-meta">
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                            <span>$65/hr</span>
+                        </div>
+                    </div>
+                    <div class="developer-card">
+                        <div class="developer-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="developer-name">Marcus Rodriguez</div>
+                        <div class="developer-title">UI/UX Designer</div>
+                        <div class="developer-skills">
+                            <span class="skill-tag">Figma</span>
+                            <span class="skill-tag">Adobe XD</span>
+                            <span class="skill-tag">Prototyping</span>
+                        </div>
+                        <div class="developer-meta">
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                            <span>$55/hr</span>
+                        </div>
+                    </div>
+                    <div class="developer-card">
+                        <div class="developer-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="developer-name">David Kim</div>
+                        <div class="developer-title">Backend Developer</div>
+                        <div class="developer-skills">
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Django</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                        </div>
+                        <div class="developer-meta">
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                            <span>$70/hr</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="section-card">
+                <div class="section-header">
+                    <h3>Quick Actions</h3>
+                </div>
+                <div class="actions-grid">
+                    <button class="action-btn" onclick="window.location.href='create-project.html'">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Create New Project</span>
+                        <small>Start a new development project</small>
+                    </button>
+                    <button class="action-btn" onclick="window.location.href='developers.html'">
+                        <i class="fas fa-search"></i>
+                        <span>Find Developers</span>
+                        <small>Browse talented developers</small>
+                    </button>
+                    <button class="action-btn" onclick="window.location.href='invoices.html'">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>View Invoices</span>
+                        <small>Manage payments & billing</small>
+                    </button>
+                    <button class="action-btn" onclick="window.location.href='profile.html'">
+                        <i class="fas fa-cog"></i>
+                        <span>Profile Settings</span>
+                        <small>Update your preferences</small>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Simple dashboard interactions
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if(confirm('Are you sure you want to logout?')) {
+                alert('Logged out successfully!');
+                // Redirect to login page in real application
+            }
+        });
+
+        // Add hover effects to cards
+        document.querySelectorAll('.project-card, .developer-card, .stat-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Dashboard - DevSeva</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="developer-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>DevSeva</span>
+                </div>
+                <small>Developer Service Platform</small>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="projects.html" class="nav-item">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>My Projects</span>
+                </a>
+                <a href="available-projects.html" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Find Work</span>
+                </a>
+                <a href="earnings.html" class="nav-item">
+                    <i class="fas fa-rupee-sign"></i>
+                    <span>Earnings</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                    <span class="badge">3</span>
+                </a>
+                <a href="skills.html" class="nav-item">
+                    <i class="fas fa-tools"></i>
+                    <span>Skills</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer">
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="sidebarUserName">Developer</span>
+                        <span class="user-role">Full Stack Developer</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Developer Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn-notification">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">5</span>
+                        </button>
+                        <div class="user-dropdown">
+                            <div class="current-user">
+                                <span id="headerUserName">Developer User</span>
+                                <div class="user-avatar small">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer">
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <main class="dashboard-content">
+                <!-- Welcome Section -->
+                <div class="welcome-card">
+                    <div class="welcome-content">
+                        <h2>Namaste, <span id="welcomeName">Developer</span>! 👋</h2>
+                        <p>Ready to build something amazing today? Check out new projects matching your skills.</p>
+                        <div class="welcome-actions">
+                            <button class="btn-primary" onclick="window.location.href='available-projects.html'">
+                                <i class="fas fa-briefcase"></i>
+                                Find New Projects
+                            </button>
+                            <button class="btn-secondary" onclick="window.location.href='skills.html'">
+                                <i class="fas fa-tools"></i>
+                                Update Skills
+                            </button>
+                        </div>
+                    </div>
+                    <div class="welcome-graphic">
+                        <div class="graphic-element">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon earning">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalEarnings">₹25,400</h3>
+                            <p>Total Earnings</p>
+                            <span class="stat-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                12% this month
+                            </span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon projects">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="activeProjects">3</h3>
+                            <p>Active Projects</p>
+                            <span class="stat-trend">
+                                <i class="fas fa-clock"></i>
+                                2 pending
+                            </span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon completion">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="completedProjects">12</h3>
+                            <p>Projects Completed</p>
+                            <span class="stat-trend positive">
+                                <i class="fas fa-star"></i>
+                                4.8/5 rating
+                            </span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon skills">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="skillsCount">8</h3>
+                            <p>Skills</p>
+                            <span class="stat-trend">
+                                <i class="fas fa-bolt"></i>
+                                In demand
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Quick Actions</h3>
+                        <p>Get started quickly with these actions</p>
+                    </div>
+                    <div class="actions-grid">
+                        <div class="action-card" onclick="window.location.href='available-projects.html'">
+                            <div class="action-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h4>Find Work</h4>
+                            <p>Browse available projects matching your skills</p>
+                            <span class="action-badge">15 new</span>
+                        </div>
+                        <div class="action-card" onclick="window.location.href='profile.html'">
+                            <div class="action-icon">
+                                <i class="fas fa-user-edit"></i>
+                            </div>
+                            <h4>Update Profile</h4>
+                            <p>Keep your profile fresh and attractive to clients</p>
+                        </div>
+                        <div class="action-card" onclick="window.location.href='skills.html'">
+                            <div class="action-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h4>Add Skills</h4>
+                            <p>Learn new technologies and expand your opportunities</p>
+                        </div>
+                        <div class="action-card" onclick="window.location.href='messages.html'">
+                            <div class="action-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h4>Messages</h4>
+                            <p>Connect with clients and discuss projects</p>
+                            <span class="action-badge">3 unread</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Active Projects -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Active Projects</h3>
+                        <a href="projects.html" class="view-all">
+                            View All
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="projects-list" id="activeProjectsList">
+                        <!-- Projects will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Skill Demand -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Skills in Demand</h3>
+                        <p>Technologies clients are looking for</p>
+                    </div>
+                    <div class="skills-demand">
+                        <div class="skill-demand-item">
+                            <span class="skill-name">React.js</span>
+                            <div class="demand-bar">
+                                <div class="demand-fill" style="width: 85%"></div>
+                            </div>
+                            <span class="demand-percent">85%</span>
+                        </div>
+                        <div class="skill-demand-item">
+                            <span class="skill-name">Node.js</span>
+                            <div class="demand-bar">
+                                <div class="demand-fill" style="width: 78%"></div>
+                            </div>
+                            <span class="demand-percent">78%</span>
+                        </div>
+                        <div class="skill-demand-item">
+                            <span class="skill-name">Python</span>
+                            <div class="demand-bar">
+                                <div class="demand-fill" style="width: 72%"></div>
+                            </div>
+                            <span class="demand-percent">72%</span>
+                        </div>
+                        <div class="skill-demand-item">
+                            <span class="skill-name">MongoDB</span>
+                            <div class="demand-bar">
+                                <div class="demand-fill" style="width: 68%"></div>
+                            </div>
+                            <span class="demand-percent">68%</span>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

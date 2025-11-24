@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoices - Client Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="client-container">
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h1>Invoices & Payments</h1>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="clientName">Alex Johnson</span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="client-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+            <a href="projects.html" class="nav-item">
+                <i class="fas fa-project-diagram"></i>
+                My Projects
+            </a>
+            <a href="create-project.html" class="nav-item">
+                <i class="fas fa-plus"></i>
+                Create Project
+            </a>
+            <a href="developers.html" class="nav-item">
+                <i class="fas fa-search"></i>
+                Find Developers
+            </a>
+            <a href="invoices.html" class="nav-item active">
+                <i class="fas fa-file-invoice"></i>
+                Invoices
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                Profile
+            </a>
+        </nav>
+
+        <main class="client-main">
+            <div class="page-header">
+                <div>
+                    <h2>Invoice Management</h2>
+                    <p style="color: rgba(255,255,255,0.7); margin-top: 0.5rem;">Track and manage all your project invoices and payments</p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="downloadAllInvoices()">
+                        <i class="fas fa-download"></i>
+                        Export All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Invoice Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalInvoices">12</h3>
+                        <p>Total Invoices</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="pendingInvoices">3</h3>
+                        <p>Pending</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="paidInvoices">8</h3>
+                        <p>Paid</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalAmount">$24,850</h3>
+                        <p>Total Amount</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invoice Filters -->
+            <div class="filters-section">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Status:</label>
+                        <select id="invoiceStatusFilter" onchange="filterInvoices()">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="paid">Paid</option>
+                            <option value="overdue">Overdue</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Date Range:</label>
+                        <select id="dateRangeFilter" onchange="filterInvoices()">
+                            <option value="all">All Time</option>
+                            <option value="month">This Month</option>
+                            <option value="quarter">This Quarter</option>
+                            <option value="year">This Year</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Project:</label>
+                        <select id="projectFilter" onchange="filterInvoices()">
+                            <option value="all">All Projects</option>
+                            <option value="ecommerce">E-commerce Platform</option>
+                            <option value="mobile-app">Mobile App UI/UX</option>
+                            <option value="api">API Integration</option>
+                            <option value="website">Website Redesign</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                        <input type="text" id="invoiceSearch" placeholder="Search invoices...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Invoices Table -->
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Invoice #</th>
+                            <th>Project</th>
+                            <th>Developer</th>
+                            <th>Amount</th>
+                            <th>Issued Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="invoicesTable">
+                        <tr>
+                            <td>#INV-2023-001</td>
+                            <td>E-commerce Platform</td>
+                            <td>Sarah Chen</td>
+                            <td>$2,500.00</td>
+                            <td>Nov 15, 2023</td>
+                            <td>Dec 15, 2023</td>
+                            <td><span class="invoice-status status-paid">Paid</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-action" onclick="viewInvoice('INV-2023-001')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#INV-2023-002</td>
+                            <td>Mobile App UI/UX</td>
+                            <td>Marcus Rodriguez</td>
+                            <td>$1,200.00</td>
+                            <td>Nov 20, 2023</td>
+                            <td>Dec 20, 2023</td>
+                            <td><span class="invoice-status status-paid">Paid</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-action" onclick="viewInvoice('INV-2023-002')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#INV-2023-003</td>
+                            <td>E-commerce Platform</td>
+                            <td>Sarah Chen</td>
+                            <td>$3,000.00</td>
+                            <td>Dec 01, 2023</td>
+                            <td>Dec 31, 2023</td>
+                            <td><span class="invoice-status status-pending">Pending</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-action" onclick="viewInvoice('INV-2023-003')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action">
+                                        <i class="fas fa-credit-card"></i>
+                                    </button>
+                                    <button class="btn-action">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#INV-2023-004</td>
+                            <td>Website Redesign</td>
+                            <td>David Kim</td>
+                            <td>$1,800.00</td>
+                            <td>Dec 05, 2023</td>
+                            <td>Jan 05, 2024</td>
+                            <td><span class="invoice-status status-pending">Pending</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-action" onclick="viewInvoice('INV-2023-004')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action">
+                                        <i class="fas fa-credit-card"></i>
+                                    </button>
+                                    <button class="btn-action">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#INV-2023-005</td>
+                            <td>API Integration</td>
+                            <td>Team</td>
+                            <td>$750.00</td>
+                            <td>Dec 10, 2023</td>
+                            <td>Jan 10, 2024</td>
+                            <td><span class="invoice-status status-overdue">Overdue</span></td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-action" onclick="viewInvoice('INV-2023-005')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                    <button class="btn-action">
+                                        <i class="fas fa-credit-card"></i>
+                                    </button>
+                                    <button class="btn-action">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyInvoices" style="display: none;">
+                <i class="fas fa-file-invoice"></i>
+                <h3>No Invoices Found</h3>
+                <p>You don't have any invoices yet. Invoices will appear here when developers submit them for your projects.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Invoice Details Modal -->
+    <div id="invoiceModal" class="modal large">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Invoice Details</h3>
+                <span class="close" onclick="closeInvoiceModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="invoiceModalContent">
+                <!-- Invoice details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/invoices.js"></script>
+    <script>
+        // Invoices functionality
+        const invoices = {
+            'INV-2023-001': {
+                number: 'INV-2023-001',
+                project: 'E-commerce Platform',
+                developer: 'Sarah Chen',
+                amount: '$2,500.00',
+                issuedDate: 'November 15, 2023',
+                dueDate: 'December 15, 2023',
+                status: 'Paid',
+                items: [
+                    { description: 'Frontend Development - Product Catalog', amount: '$1,200.00' },
+                    { description: 'Backend API Integration', amount: '$800.00' },
+                    { description: 'Payment Gateway Setup', amount: '$500.00' }
+                ],
+                subtotal: '$2,500.00',
+                tax: '$0.00',
+                total: '$2,500.00'
+            },
+            'INV-2023-003': {
+                number: 'INV-2023-003',
+                project: 'E-commerce Platform',
+                developer: 'Sarah Chen',
+                amount: '$3,000.00',
+                issuedDate: 'December 1, 2023',
+                dueDate: 'December 31, 2023',
+                status: 'Pending',
+                items: [
+                    { description: 'Admin Dashboard Development', amount: '$1,500.00' },
+                    { description: 'Order Management System', amount: '$1,000.00' },
+                    { description: 'Inventory Management', amount: '$500.00' }
+                ],
+                subtotal: '$3,000.00',
+                tax: '$0.00',
+                total: '$3,000.00'
+            }
+        };
+
+        function viewInvoice(invoiceNumber) {
+            const invoice = invoices[invoiceNumber];
+            if (!invoice) return;
+
+            const modalContent = document.getElementById('invoiceModalContent');
+            modalContent.innerHTML = `
+                <div class="invoice-details">
+                    <div class="invoice-header">
+                        <div class="invoice-info">
+                            <h4>Invoice ${invoice.number}</h4>
+                            <div class="invoice-project">Project: ${invoice.project}</div>
+                            <div class="invoice-developer">Developer: ${invoice.developer}</div>
+                        </div>
+                        <div class="invoice-amount">${invoice.total}</div>
+                    </div>
+
+                    <div class="invoice-meta">
+                        <div class="meta-item">
+                            <label>Issued Date</label>
+                            <span>${invoice.issuedDate}</span>
+                        </div>
+                        <div class="meta-item">
+                            <label>Due Date</label>
+                            <span>${invoice.dueDate}</span>
+                        </div>
+                        <div class="meta-item">
+                            <label>Status</label>
+                            <span class="invoice-status-large status-${invoice.status.toLowerCase()}">${invoice.status}</span>
+                        </div>
+                        <div class="meta-item">
+                            <label>Payment Method</label>
+                            <span>Credit Card (**** 4242)</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-section">
+                        <h4>Invoice Items</h4>
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${invoice.items.map(item => `
+                                    <tr>
+                                        <td>${item.description}</td>
+                                        <td>${item.amount}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td><strong>Subtotal</strong></td>
+                                    <td><strong>${invoice.subtotal}</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Tax</strong></td>
+                                    <td><strong>${invoice.tax}</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Total</strong></td>
+                                    <td><strong>${invoice.total}</strong></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <div class="profile-actions">
+                        <button class="btn-primary" onclick="payInvoice('${invoice.number}')">
+                            <i class="fas fa-credit-card"></i>
+                            Pay Now
+                        </button>
+                        <button class="btn-secondary" onclick="downloadInvoice('${invoice.number}')">
+                            <i class="fas fa-download"></i>
+                            Download PDF
+                        </button>
+                        <button class="btn-secondary" onclick="printInvoice('${invoice.number}')">
+                            <i class="fas fa-print"></i>
+                            Print
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('invoiceModal').style.display = 'block';
+        }
+
+        function closeInvoiceModal() {
+            document.getElementById('invoiceModal').style.display = 'none';
+        }
+
+        function payInvoice(invoiceNumber) {
+            alert(`Processing payment for invoice ${invoiceNumber}`);
+            // Redirect to payment gateway
+        }
+
+        function downloadInvoice(invoiceNumber) {
+            alert(`Downloading invoice ${invoiceNumber} as PDF`);
+        }
+
+        function printInvoice(invoiceNumber) {
+            window.print();
+        }
+
+        function downloadAllInvoices() {
+            alert('Exporting all invoices as ZIP file...');
+        }
+
+        function filterInvoices() {
+            const statusFilter = document.getElementById('invoiceStatusFilter').value;
+            const searchTerm = document.getElementById('invoiceSearch').value.toLowerCase();
+            const rows = document.querySelectorAll('#invoicesTable tr');
+            
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const status = row.querySelector('.invoice-status').textContent.toLowerCase();
+                const invoiceNumber = row.cells[0].textContent.toLowerCase();
+                const project = row.cells[1].textContent.toLowerCase();
+                const developer = row.cells[2].textContent.toLowerCase();
+                
+                const matchesStatus = statusFilter === 'all' || status === statusFilter;
+                const matchesSearch = !searchTerm || 
+                    invoiceNumber.includes(searchTerm) ||
+                    project.includes(searchTerm) ||
+                    developer.includes(searchTerm);
+                
+                if (matchesStatus && matchesSearch) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            document.getElementById('emptyInvoices').style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        // Initialize event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('invoiceSearch').addEventListener('input', filterInvoices);
+        });
+    </script>
+</body>
+</html>

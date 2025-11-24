@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-code"></i>
+                <h2>DevService Admin</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="users.html" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </a>
+                <a href="projects.html" class="nav-item">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Projects</span>
+                </a>
+                <a href="settings.html" class="nav-item active">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <header class="header">
+                <div class="header-left">
+                    <h1>Platform Settings</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-info">
+                        <span id="adminName">Admin User</span>
+                        <div class="user-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content">
+                <div class="settings-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" onclick="openTab('general')">General</button>
+                        <button class="tab-btn" onclick="openTab('security')">Security</button>
+                        <button class="tab-btn" onclick="openTab('notifications')">Notifications</button>
+                        <button class="tab-btn" onclick="openTab('system')">System</button>
+                    </div>
+
+                    <!-- General Settings Tab -->
+                    <div id="general" class="tab-content active">
+                        <div class="settings-section">
+                            <h3><i class="fas fa-cog"></i> General Settings</h3>
+                            <form id="generalSettingsForm">
+                                <div class="form-group">
+                                    <label for="platformName">Platform Name</label>
+                                    <input type="text" id="platformName" value="Developer Service Provider">
+                                </div>
+                                <div class="form-group">
+                                    <label for="platformEmail">Support Email</label>
+                                    <input type="email" id="platformEmail" value="support@devservice.com">
+                                </div>
+                                <div class="form-group">
+                                    <label for="platformCurrency">Default Currency</label>
+                                    <select id="platformCurrency">
+                                        <option value="USD">USD ($)</option>
+                                        <option value="EUR">EUR (€)</option>
+                                        <option value="GBP">GBP (£)</option>
+                                        <option value="INR">INR (₹)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="timezone">Timezone</label>
+                                    <select id="timezone">
+                                        <option value="UTC">UTC</option>
+                                        <option value="EST">EST</option>
+                                        <option value="PST">PST</option>
+                                        <option value="IST" selected>IST</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-save"></i> Save General Settings
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Security Settings Tab -->
+                    <div id="security" class="tab-content">
+                        <div class="settings-section">
+                            <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                            <form id="securitySettingsForm">
+                                <div class="form-group">
+                                    <label for="sessionTimeout">Session Timeout (minutes)</label>
+                                    <input type="number" id="sessionTimeout" value="60" min="15">
+                                </div>
+                                <div class="form-group">
+                                    <label for="maxLoginAttempts">Max Login Attempts</label>
+                                    <input type="number" id="maxLoginAttempts" value="5" min="1">
+                                </div>
+                                <div class="form-group">
+                                    <label for="passwordExpiry">Password Expiry (days)</label>
+                                    <input type="number" id="passwordExpiry" value="90" min="30">
+                                </div>
+                                <div class="form-group">
+                                    <label for="twoFactorAuth">
+                                        <input type="checkbox" id="twoFactorAuth">
+                                        Enable Two-Factor Authentication
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ipWhitelist">IP Whitelist (comma separated)</label>
+                                    <textarea id="ipWhitelist" rows="3" placeholder="192.168.1.1, 10.0.0.1"></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-save"></i> Save Security Settings
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Notification Settings Tab -->
+                    <div id="notifications" class="tab-content">
+                        <div class="settings-section">
+                            <h3><i class="fas fa-bell"></i> Notification Settings</h3>
+                            <form id="notificationSettingsForm">
+                                <div class="notification-category">
+                                    <h4>Email Notifications</h4>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="emailNewUsers" checked>
+                                        <label for="emailNewUsers">New User Registrations</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="emailNewProjects" checked>
+                                        <label for="emailNewProjects">New Projects</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="emailProjectUpdates" checked>
+                                        <label for="emailProjectUpdates">Project Status Updates</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="emailSystemAlerts" checked>
+                                        <label for="emailSystemAlerts">System Alerts</label>
+                                    </div>
+                                </div>
+
+                                <div class="notification-category">
+                                    <h4>In-App Notifications</h4>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="appNewUsers" checked>
+                                        <label for="appNewUsers">New User Registrations</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="appNewProjects" checked>
+                                        <label for="appNewProjects">New Projects</label>
+                                    </div>
+                                    <div class="form-check">
+                                        <input type="checkbox" id="appProjectUpdates">
+                                        <label for="appProjectUpdates">Project Status Updates</label>
+                                    </div>
+                                </div>
+
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-save"></i> Save Notification Settings
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- System Settings Tab -->
+                    <div id="system" class="tab-content">
+                        <div class="settings-section">
+                            <h3><i class="fas fa-info-circle"></i> System Information</h3>
+                            <div class="system-info-grid">
+                                <div class="info-card">
+                                    <i class="fas fa-database"></i>
+                                    <div class="info-content">
+                                        <h4>Database</h4>
+                                        <p id="dbStatus">Connected</p>
+                                        <small>Last backup: <span id="lastBackup">Never</span></small>
+                                    </div>
+                                </div>
+                                <div class="info-card">
+                                    <i class="fas fa-server"></i>
+                                    <div class="info-content">
+                                        <h4>Server</h4>
+                                        <p id="serverStatus">Online</p>
+                                        <small>Uptime: <span id="serverUptime">100%</span></small>
+                                    </div>
+                                </div>
+                                <div class="info-card">
+                                    <i class="fas fa-users"></i>
+                                    <div class="info-content">
+                                        <h4>Users</h4>
+                                        <p id="totalUsersCount">0</p>
+                                        <small>Active: <span id="activeUsersCount">0</span></small>
+                                    </div>
+                                </div>
+                                <div class="info-card">
+                                    <i class="fas fa-project-diagram"></i>
+                                    <div class="info-content">
+                                        <h4>Projects</h4>
+                                        <p id="totalProjectsCount">0</p>
+                                        <small>Active: <span id="activeProjectsCount">0</span></small>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="system-actions">
+                                <h4>System Actions</h4>
+                                <div class="action-buttons">
+                                    <button class="btn-action" onclick="backupDatabase()">
+                                        <i class="fas fa-database"></i> Backup Database
+                                    </button>
+                                    <button class="btn-action" onclick="clearCache()">
+                                        <i class="fas fa-broom"></i> Clear Cache
+                                    </button>
+                                    <button class="btn-action" onclick="runMaintenance()">
+                                        <i class="fas fa-tools"></i> Run Maintenance
+                                    </button>
+                                    <button class="btn-action btn-danger" onclick="resetSystem()">
+                                        <i class="fas fa-redo"></i> Reset System
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="system-logs">
+                                <h4>Recent System Logs</h4>
+                                <div class="logs-container" id="systemLogs">
+                                    <!-- System logs will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

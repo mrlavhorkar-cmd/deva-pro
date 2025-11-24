@@ -1,0 +1,437 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - DevSeva</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="developer-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>DevSeva</span>
+                </div>
+                <small>Developer Service Platform</small>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="projects.html" class="nav-item">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>My Projects</span>
+                </a>
+                <a href="available-projects.html" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Find Work</span>
+                </a>
+                <a href="earnings.html" class="nav-item">
+                    <i class="fas fa-rupee-sign"></i>
+                    <span>Earnings</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="skills.html" class="nav-item">
+                    <i class="fas fa-tools"></i>
+                    <span>Skills</span>
+                </a>
+                <a href="profile.html" class="nav-item active">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer">
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="sidebarUserName">Developer</span>
+                        <span class="user-role">Full Stack Developer</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Profile Settings</h1>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn-notification">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">2</span>
+                        </button>
+                        <div class="user-dropdown">
+                            <div class="current-user">
+                                <span id="headerUserName">Developer User</span>
+                                <div class="user-avatar small">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer">
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Profile Content -->
+            <main class="dashboard-content">
+                <div class="profile-container">
+                    <!-- Profile Sidebar -->
+                    <div class="profile-sidebar">
+                        <div class="profile-card">
+                            <div class="profile-avatar">
+                                <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer" id="profileAvatar">
+                                <button class="avatar-edit" onclick="profilePage.changeAvatar()">
+                                    <i class="fas fa-camera"></i>
+                                </button>
+                            </div>
+                            <div class="profile-info">
+                                <h2 id="profileName">Developer Name</h2>
+                                <p class="profile-title" id="profileTitle">Full Stack Developer</p>
+                                <div class="profile-stats">
+                                    <div class="stat">
+                                        <span class="stat-value" id="profileProjects">0</span>
+                                        <span class="stat-label">Projects</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-value" id="profileRating">0.0</span>
+                                        <span class="stat-label">Rating</span>
+                                    </div>
+                                    <div class="stat">
+                                        <span class="stat-value" id="profileExperience">0</span>
+                                        <span class="stat-label">Years</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <nav class="profile-nav">
+                            <button class="nav-item active" onclick="profilePage.showTab('personal')">
+                                <i class="fas fa-user"></i>
+                                Personal Info
+                            </button>
+                            <button class="nav-item" onclick="profilePage.showTab('professional')">
+                                <i class="fas fa-briefcase"></i>
+                                Professional
+                            </button>
+                            <button class="nav-item" onclick="profilePage.showTab('portfolio')">
+                                <i class="fas fa-folder"></i>
+                                Portfolio
+                            </button>
+                            <button class="nav-item" onclick="profilePage.showTab('security')">
+                                <i class="fas fa-shield-alt"></i>
+                                Security
+                            </button>
+                            <button class="nav-item" onclick="profilePage.showTab('preferences')">
+                                <i class="fas fa-cog"></i>
+                                Preferences
+                            </button>
+                        </nav>
+                    </div>
+
+                    <!-- Profile Content -->
+                    <div class="profile-content">
+                        <!-- Personal Info Tab -->
+                        <div id="personal-tab" class="tab-content active">
+                            <div class="tab-header">
+                                <h3>Personal Information</h3>
+                                <p>Update your personal details and contact information</p>
+                            </div>
+                            <form class="profile-form" id="personalForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="firstName">First Name</label>
+                                        <input type="text" id="firstName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="lastName">Last Name</label>
+                                        <input type="text" id="lastName" required>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address</label>
+                                    <input type="email" id="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number</label>
+                                    <input type="tel" id="phone">
+                                </div>
+                                <div class="form-group">
+                                    <label for="location">Location</label>
+                                    <input type="text" id="location" placeholder="City, Country">
+                                </div>
+                                <div class="form-group">
+                                    <label for="bio">Bio</label>
+                                    <textarea id="bio" rows="4" placeholder="Tell clients about yourself, your experience, and your approach to work..."></textarea>
+                                    <div class="char-count">
+                                        <span id="bioCharCount">0</span>/500 characters
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary">
+                                        <i class="fas fa-save"></i>
+                                        Save Changes
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Professional Tab -->
+                        <div id="professional-tab" class="tab-content">
+                            <div class="tab-header">
+                                <h3>Professional Information</h3>
+                                <p>Manage your professional details and expertise</p>
+                            </div>
+                            <form class="profile-form" id="professionalForm">
+                                <div class="form-group">
+                                    <label for="jobTitle">Job Title</label>
+                                    <input type="text" id="jobTitle" placeholder="e.g., Full Stack Developer">
+                                </div>
+                                <div class="form-group">
+                                    <label for="hourlyRate">Hourly Rate (₹)</label>
+                                    <input type="number" id="hourlyRate" min="0" placeholder="e.g., 500">
+                                </div>
+                                <div class="form-group">
+                                    <label for="experience">Total Experience (Years)</label>
+                                    <input type="number" id="experience" min="0" max="50" step="0.5">
+                                </div>
+                                <div class="form-group">
+                                    <label for="specialization">Specialization</label>
+                                    <select id="specialization">
+                                        <option value="">Select Specialization</option>
+                                        <option value="frontend">Frontend Development</option>
+                                        <option value="backend">Backend Development</option>
+                                        <option value="fullstack">Full Stack Development</option>
+                                        <option value="mobile">Mobile Development</option>
+                                        <option value="devops">DevOps</option>
+                                        <option value="ui-ux">UI/UX Design</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="availability">Availability</label>
+                                    <select id="availability">
+                                        <option value="full-time">Full Time</option>
+                                        <option value="part-time">Part Time</option>
+                                        <option value="contract">Contract Basis</option>
+                                        <option value="freelance">Freelance</option>
+                                    </select>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary">
+                                        <i class="fas fa-save"></i>
+                                        Save Professional Info
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Portfolio Tab -->
+                        <div id="portfolio-tab" class="tab-content">
+                            <div class="tab-header">
+                                <h3>Portfolio & Projects</h3>
+                                <p>Showcase your best work to attract clients</p>
+                            </div>
+                            <div class="portfolio-section">
+                                <div class="section-header">
+                                    <h4>Featured Projects</h4>
+                                    <button class="btn-primary" onclick="profilePage.addProject()">
+                                        <i class="fas fa-plus"></i>
+                                        Add Project
+                                    </button>
+                                </div>
+                                <div class="portfolio-grid" id="portfolioGrid">
+                                    <!-- Portfolio items will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Security Tab -->
+                        <div id="security-tab" class="tab-content">
+                            <div class="tab-header">
+                                <h3>Security Settings</h3>
+                                <p>Manage your account security and privacy</p>
+                            </div>
+                            <form class="profile-form" id="securityForm">
+                                <div class="form-group">
+                                    <label for="currentPassword">Current Password</label>
+                                    <input type="password" id="currentPassword">
+                                </div>
+                                <div class="form-group">
+                                    <label for="newPassword">New Password</label>
+                                    <input type="password" id="newPassword">
+                                    <div class="password-strength">
+                                        <div class="strength-bar">
+                                            <div class="strength-fill" id="passwordStrength"></div>
+                                        </div>
+                                        <span class="strength-text" id="passwordStrengthText">Password strength</span>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirmPassword">Confirm New Password</label>
+                                    <input type="password" id="confirmPassword">
+                                </div>
+                                <div class="security-features">
+                                    <h4>Security Features</h4>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="twoFactor">
+                                        Enable Two-Factor Authentication
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="loginAlerts">
+                                        Send login alerts
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="sessionTimeout">
+                                        Auto-logout after 30 minutes of inactivity
+                                    </label>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary">
+                                        Update Security Settings
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Preferences Tab -->
+                        <div id="preferences-tab" class="tab-content">
+                            <div class="tab-header">
+                                <h3>Preferences</h3>
+                                <p>Customize your platform experience</p>
+                            </div>
+                            <form class="profile-form" id="preferencesForm">
+                                <div class="preference-category">
+                                    <h4>Notification Preferences</h4>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="notifyProjects" checked>
+                                        New project matches
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="notifyMessages" checked>
+                                        New messages
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="notifyPayments" checked>
+                                        Payment notifications
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="notifyUpdates">
+                                        Platform updates
+                                    </label>
+                                </div>
+                                <div class="preference-category">
+                                    <h4>Email Preferences</h4>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="emailDigest" checked>
+                                        Weekly project digest
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="emailPromotions">
+                                        Promotional emails
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="emailNewsletter" checked>
+                                        Monthly newsletter
+                                    </label>
+                                </div>
+                                <div class="preference-category">
+                                    <h4>Display Preferences</h4>
+                                    <div class="form-group">
+                                        <label for="theme">Theme</label>
+                                        <select id="theme">
+                                            <option value="light">Light</option>
+                                            <option value="dark">Dark</option>
+                                            <option value="auto">Auto (System)</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="language">Language</label>
+                                        <select id="language">
+                                            <option value="en">English</option>
+                                            <option value="hi">Hindi</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary">
+                                        Save Preferences
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Project Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Project to Portfolio</h3>
+                <span class="close" onclick="profilePage.closeProjectModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="projectForm">
+                    <div class="form-group">
+                        <label for="projectTitle">Project Title</label>
+                        <input type="text" id="projectTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectDescription">Description</label>
+                        <textarea id="projectDescription" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="projectTechnologies">Technologies Used</label>
+                        <input type="text" id="projectTechnologies" placeholder="e.g., React, Node.js, MongoDB">
+                    </div>
+                    <div class="form-group">
+                        <label for="projectLink">Project Link (Optional)</label>
+                        <input type="url" id="projectLink" placeholder="https://">
+                    </div>
+                    <div class="form-group">
+                        <label for="projectImage">Project Image</label>
+                        <input type="file" id="projectImage" accept="image/*">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="profilePage.closeProjectModal()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            Add Project
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earnings - DevSeva</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #3b82f6;
+            --secondary: #64748b;
+            --accent: #8b5cf6;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --info: #06b6d4;
+            
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            
+            --radius-sm: 0.25rem;
+            --radius: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            
+            --transition: all 0.2s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            line-height: 1.6;
+            color: var(--gray-700);
+            background-color: var(--gray-50);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .developer-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: 280px;
+            background: var(--white);
+            border-right: 1px solid var(--gray-200);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            transition: var(--transition);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .logo i {
+            font-size: var(--font-size-2xl);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            color: var(--gray-600);
+            text-decoration: none;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background-color: var(--gray-50);
+            color: var(--gray-900);
+        }
+
+        .nav-item.active {
+            background-color: var(--primary-light);
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: var(--primary);
+        }
+
+        .sidebar-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: var(--gray-200);
+        }
+
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .user-name {
+            font-weight: 500;
+            color: var(--gray-900);
+        }
+
+        .user-role {
+            font-size: var(--font-size-sm);
+            color: var(--gray-500);
+        }
+
+        .btn-logout {
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .btn-logout:hover {
+            background-color: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            background-color: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            position: sticky;
+            top: 0;
+            z-index: 90;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--gray-600);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            background-color: var(--gray-100);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .btn-notification {
+            position: relative;
+            background: none;
+            border: none;
+            color: var(--gray-600);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .btn-notification:hover {
+            background-color: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--error);
+            color: var(--white);
+            font-size: var(--font-size-xs);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-dropdown {
+            position: relative;
+        }
+
+        .current-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .current-user:hover {
+            background-color: var(--gray-100);
+        }
+
+        .user-avatar.small {
+            width: 32px;
+            height: 32px;
+        }
+
+        /* Dashboard Content */
+        .dashboard-content {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+
+        /* Earnings Overview */
+        .earnings-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .earnings-card {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .earnings-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .earnings-card.primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+        }
+
+        .earnings-card.primary h3,
+        .earnings-card.primary p {
+            color: var(--white);
+        }
+
+        .earnings-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-2xl);
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+        }
+
+        .earnings-card:not(.primary) .earnings-icon {
+            background-color: var(--primary-light);
+        }
+
+        .earnings-info {
+            flex: 1;
+        }
+
+        .earnings-info h3 {
+            font-size: var(--font-size-2xl);
+            margin-bottom: 0.5rem;
+        }
+
+        .earnings-info p {
+            margin-bottom: 0.5rem;
+            color: var(--gray-600);
+        }
+
+        .earnings-card.primary .earnings-info p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .earnings-trend {
+            font-size: var(--font-size-sm);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .earnings-trend.positive {
+            color: var(--success);
+        }
+
+        .earnings-note {
+            font-size: var(--font-size-sm);
+            color: var(--gray-500);
+        }
+
+        .btn-withdraw {
+            background-color: var(--white);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: var(--font-size-sm);
+        }
+
+        .btn-withdraw:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .earnings-card.primary .btn-withdraw {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .earnings-card.primary .btn-withdraw:hover {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 2rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-header h3 {
+            margin-bottom: 0;
+        }
+
+        /* Earnings Stats Section */
+        .earnings-stats-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stats-chart, .earnings-breakdown {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            padding: 1.5rem;
+        }
+
+        .chart-container {
+            height: 300px;
+            margin-top: 1rem;
+        }
+
+        #earningsChart {
+            width: 100%;
+            height: 100%;
+        }
+
+        .breakdown-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .breakdown-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            background-color: var(--gray-50);
+        }
+
+        .breakdown-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .breakdown-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .breakdown-name {
+            font-weight: 500;
+        }
+
+        .breakdown-value {
+            font-weight: 600;
+        }
+
+        /* Transactions Table */
+        .transactions-table {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem 1.25rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        th {
+            background-color: var(--gray-50);
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: var(--gray-50);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: var(--font-size-sm);
+            font-weight: 500;
+        }
+
+        .status-completed {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background-color: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        .status-processing {
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--gray-500);
+            cursor: pointer;
+            padding: 0.5rem;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .btn-icon:hover {
+            background-color: var(--gray-100);
+            color: var(--gray-700);
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .payment-method {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gray-200);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: var(--transition);
+        }
+
+        .payment-method:hover {
+            box-shadow: var(--shadow-md);
+        }
+
+        .payment-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius);
+            background-color: var(--primary-light);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-xl);
+        }
+
+        .payment-info {
+            flex: 1;
+        }
+
+        .payment-info h4 {
+            margin-bottom: 0.25rem;
+        }
+
+        .payment-details {
+            font-size: var(--font-size-sm);
+            color: var(--gray-600);
+            margin-bottom: 0.5rem;
+        }
+
+        .payment-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-text {
+            background: none;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .btn-text:hover {
+            color: var(--primary-dark);
+        }
+
+        .btn-text.danger {
+            color: var(--error);
+        }
+
+        .btn-text.danger:hover {
+            color: #dc2626;
+        }
+
+        /* Buttons */
+        .btn-primary, .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: var(--font-size-base);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--gray-700);
+            border: 1px solid var(--gray-300);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--gray-50);
+            border-color: var(--gray-400);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .modal-header h3 {
+            margin-bottom: 0;
+        }
+
+        .close {
+            font-size: var(--font-size-2xl);
+            color: var(--gray-500);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close:hover {
+            color: var(--gray-700);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid var(--gray-300);
+            border-radius: var(--radius);
+            font-family: var(--font-family);
+            font-size: var(--font-size-base);
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .balance-display {
+            background-color: var(--gray-50);
+            padding: 0.75rem 1rem;
+            border-radius: var(--radius);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+
+            .earnings-stats-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0.75rem 1rem;
+            }
+            
+            .dashboard-content {
+                padding: 1rem;
+            }
+
+            .earnings-overview {
+                grid-template-columns: 1fr;
+            }
+
+            .payment-methods {
+                grid-template-columns: 1fr;
+            }
+
+            .transactions-table {
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 800px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .earnings-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="developer-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>DevSeva</span>
+                </div>
+                <small>Developer Service Platform</small>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="projects.html" class="nav-item">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>My Projects</span>
+                </a>
+                <a href="available-projects.html" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Find Work</span>
+                </a>
+                <a href="earnings.html" class="nav-item active">
+                    <i class="fas fa-rupee-sign"></i>
+                    <span>Earnings</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="skills.html" class="nav-item">
+                    <i class="fas fa-tools"></i>
+                    <span>Skills</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer">
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="sidebarUserName">Developer</span>
+                        <span class="user-role">Full Stack Developer</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Earnings & Payments</h1>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn-notification">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">2</span>
+                        </button>
+                        <div class="user-dropdown">
+                            <div class="current-user">
+                                <span id="headerUserName">Developer User</span>
+                                <div class="user-avatar small">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer">
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Earnings Content -->
+            <main class="dashboard-content">
+                <!-- Earnings Overview -->
+                <div class="earnings-overview">
+                    <div class="earnings-card primary">
+                        <div class="earnings-icon">
+                            <i class="fas fa-rupee-sign"></i>
+                        </div>
+                        <div class="earnings-info">
+                            <h3 id="totalEarnings">₹87,500</h3>
+                            <p>Total Earnings</p>
+                            <span class="earnings-trend positive">
+                                <i class="fas fa-arrow-up"></i>
+                                15% from last month
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="earnings-card">
+                        <div class="earnings-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="earnings-info">
+                            <h3 id="availableBalance">₹42,300</h3>
+                            <p>Available Balance</p>
+                            <button class="btn-withdraw" onclick="earningsPage.withdrawFunds()">
+                                Withdraw
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="earnings-card">
+                        <div class="earnings-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="earnings-info">
+                            <h3 id="pendingEarnings">₹18,750</h3>
+                            <p>Pending Clearance</p>
+                            <span class="earnings-note">Clears in 7 days</span>
+                        </div>
+                    </div>
+
+                    <div class="earnings-card">
+                        <div class="earnings-icon">
+                            <i class="fas fa-calendar"></i>
+                        </div>
+                        <div class="earnings-info">
+                            <h3 id="thisMonthEarnings">₹24,500</h3>
+                            <p>This Month</p>
+                            <span class="earnings-trend positive">
+                                <i class="fas fa-chart-line"></i>
+                                Growing
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Earnings Chart and Stats -->
+                <div class="earnings-stats-section">
+                    <div class="stats-chart">
+                        <div class="section-header">
+                            <h3>Earnings Overview</h3>
+                            <select id="timeRange">
+                                <option value="month">This Month</option>
+                                <option value="quarter">This Quarter</option>
+                                <option value="year" selected>This Year</option>
+                                <option value="all">All Time</option>
+                            </select>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="earningsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="earnings-breakdown">
+                        <div class="section-header">
+                            <h3>Earnings Breakdown</h3>
+                        </div>
+                        <div class="breakdown-list" id="earningsBreakdown">
+                            <div class="breakdown-item">
+                                <div class="breakdown-info">
+                                    <div class="breakdown-color" style="background-color: #3b82f6;"></div>
+                                    <span class="breakdown-name">Web Development</span>
+                                </div>
+                                <span class="breakdown-value">₹52,500</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="breakdown-info">
+                                    <div class="breakdown-color" style="background-color: #8b5cf6;"></div>
+                                    <span class="breakdown-name">Mobile Apps</span>
+                                </div>
+                                <span class="breakdown-value">₹21,000</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="breakdown-info">
+                                    <div class="breakdown-color" style="background-color: #10b981;"></div>
+                                    <span class="breakdown-name">UI/UX Design</span>
+                                </div>
+                                <span class="breakdown-value">₹9,500</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="breakdown-info">
+                                    <div class="breakdown-color" style="background-color: #f59e0b;"></div>
+                                    <span class="breakdown-name">Consultation</span>
+                                </div>
+                                <span class="breakdown-value">₹4,500</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions Table -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Recent Transactions</h3>
+                        <button class="btn-secondary" onclick="earningsPage.exportTransactions()">
+                            <i class="fas fa-download"></i>
+                            Export
+                        </button>
+                    </div>
+                    <div class="transactions-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Project</th>
+                                    <th>Client</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transactionsTable">
+                                <tr>
+                                    <td>Oct 15, 2023</td>
+                                    <td>E-commerce Dashboard</td>
+                                    <td>Tech Solutions Inc.</td>
+                                    <td>₹15,000</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td>
+                                        <button class="btn-icon" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Download Invoice">
+                                            <i class="fas fa-file-invoice"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 10, 2023</td>
+                                    <td>Mobile App UI</td>
+                                    <td>Startup Ventures</td>
+                                    <td>₹12,500</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td>
+                                        <button class="btn-icon" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Download Invoice">
+                                            <i class="fas fa-file-invoice"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Oct 5, 2023</td>
+                                    <td>API Integration</td>
+                                    <td>Global Enterprises</td>
+                                    <td>₹8,750</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn-icon" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Download Invoice">
+                                            <i class="fas fa-file-invoice"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 28, 2023</td>
+                                    <td>Website Redesign</td>
+                                    <td>Innovation Labs</td>
+                                    <td>₹18,000</td>
+                                    <td><span class="status-badge status-completed">Completed</span></td>
+                                    <td>
+                                        <button class="btn-icon" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Download Invoice">
+                                            <i class="fas fa-file-invoice"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Sep 20, 2023</td>
+                                    <td>Consultation Session</td>
+                                    <td>Small Business Co.</td>
+                                    <td>₹4,500</td>
+                                    <td><span class="status-badge status-processing">Processing</span></td>
+                                    <td>
+                                        <button class="btn-icon" title="View Details">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-icon" title="Download Invoice">
+                                            <i class="fas fa-file-invoice"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Payment Methods</h3>
+                        <button class="btn-primary" onclick="earningsPage.addPaymentMethod()">
+                            <i class="fas fa-plus"></i>
+                            Add Method
+                        </button>
+                    </div>
+                    <div class="payment-methods" id="paymentMethods">
+                        <div class="payment-method">
+                            <div class="payment-icon">
+                                <i class="fas fa-university"></i>
+                            </div>
+                            <div class="payment-info">
+                                <h4>Bank Transfer</h4>
+                                <div class="payment-details">HDFC Bank •••• 5632</div>
+                                <div class="payment-actions">
+                                    <button class="btn-text">Edit</button>
+                                    <button class="btn-text danger">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="payment-method">
+                            <div class="payment-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="payment-info">
+                                <h4>UPI</h4>
+                                <div class="payment-details">developer@paytm</div>
+                                <div class="payment-actions">
+                                    <button class="btn-text">Edit</button>
+                                    <button class="btn-text danger">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="payment-method">
+                            <div class="payment-icon">
+                                <i class="fab fa-paypal"></i>
+                            </div>
+                            <div class="payment-info">
+                                <h4>PayPal</h4>
+                                <div class="payment-details">developer@example.com</div>
+                                <div class="payment-actions">
+                                    <button class="btn-text">Edit</button>
+                                    <button class="btn-text danger">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Withdrawal Modal -->
+    <div id="withdrawalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Withdraw Funds</h3>
+                <span class="close" onclick="earningsPage.closeWithdrawalModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="withdrawalForm">
+                    <div class="form-group">
+                        <label>Available Balance</label>
+                        <div class="balance-display">
+                            <span id="availableBalanceDisplay">₹42,300</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="withdrawalAmount">Amount to Withdraw</label>
+                        <input type="number" id="withdrawalAmount" placeholder="Enter amount" min="100" max="42300" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="paymentMethod">Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Select payment method</option>
+                            <option value="bank">Bank Transfer</option>
+                            <option value="upi">UPI</option>
+                            <option value="paypal">PayPal</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="earningsPage.closeWithdrawalModal()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-rupee-sign"></i>
+                            Withdraw Funds
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Earnings Page Functionality
+        const earningsPage = {
+            init: function() {
+                this.setupEventListeners();
+                this.initEarningsChart();
+                this.loadTransactions();
+            },
+            
+            setupEventListeners: function() {
+                // Menu toggle
+                document.getElementById('menuToggle').addEventListener('click', function() {
+                    document.querySelector('.sidebar').classList.toggle('active');
+                });
+                
+                // Time range change
+                document.getElementById('timeRange').addEventListener('change', function() {
+                    earningsPage.updateChart(this.value);
+                });
+                
+                // Withdrawal form submission
+                document.getElementById('withdrawalForm').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    earningsPage.processWithdrawal();
+                });
+                
+                // Validate withdrawal amount
+                document.getElementById('withdrawalAmount').addEventListener('input', function() {
+                    const maxAmount = 42300; // Available balance
+                    if (this.value > maxAmount) {
+                        this.value = maxAmount;
+                    }
+                });
+            },
+            
+            initEarningsChart: function() {
+                const ctx = document.getElementById('earningsChart').getContext('2d');
+                
+                // Sample data for the chart
+                const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                const earningsData = [12500, 15800, 14200, 18900, 21000, 19500, 22300, 24500, 21800, 24500, 0, 0];
+                
+                this.earningsChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: months,
+                        datasets: [{
+                            label: 'Monthly Earnings (₹)',
+                            data: earningsData,
+                            borderColor: '#3b82f6',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            borderWidth: 2,
+                            fill: true,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                                callbacks: {
+                                    label: function(context) {
+                                        return `Earnings: ₹${context.parsed.y.toLocaleString()}`;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    callback: function(value) {
+                                        return '₹' + value.toLocaleString();
+                                    }
+                                },
+                                grid: {
+                                    color: 'rgba(0, 0, 0, 0.05)'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        }
+                    }
+                });
+            },
+            
+            updateChart: function(timeRange) {
+                // In a real app, this would fetch new data based on the time range
+                console.log('Updating chart for:', timeRange);
+                
+                // Sample data updates based on time range
+                let newData, newLabels;
+                
+                switch(timeRange) {
+                    case 'month':
+                        newLabels = ['Week 1', 'Week 2', 'Week 3', 'Week 4'];
+                        newData = [5500, 7200, 6800, 5000];
+                        break;
+                    case 'quarter':
+                        newLabels = ['Month 1', 'Month 2', 'Month 3'];
+                        newData = [24500, 21800, 24500];
+                        break;
+                    case 'year':
+                        newLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                        newData = [12500, 15800, 14200, 18900, 21000, 19500, 22300, 24500, 21800, 24500, 0, 0];
+                        break;
+                    case 'all':
+                        newLabels = ['2020', '2021', '2022', '2023'];
+                        newData = [125000, 187000, 215000, 245000];
+                        break;
+                }
+                
+                this.earningsChart.data.labels = newLabels;
+                this.earningsChart.data.datasets[0].data = newData;
+                this.earningsChart.update();
+            },
+            
+            loadTransactions: function() {
+                // In a real app, this would fetch transactions from an API
+                console.log('Loading transactions...');
+            },
+            
+            withdrawFunds: function() {
+                document.getElementById('withdrawalModal').classList.add('active');
+            },
+            
+            closeWithdrawalModal: function() {
+                document.getElementById('withdrawalModal').classList.remove('active');
+                document.getElementById('withdrawalForm').reset();
+            },
+            
+            processWithdrawal: function() {
+                const amount = document.getElementById('withdrawalAmount').value;
+                const method = document.getElementById('paymentMethod').value;
+                
+                if (!amount || !method) {
+                    alert('Please fill in all fields');
+                    return;
+                }
+                
+                // In a real app, this would process the withdrawal via API
+                console.log(`Processing withdrawal of ₹${amount} via ${method}`);
+                
+                // Show success message
+                alert(`Withdrawal request for ₹${amount} submitted successfully! Funds will be transferred within 2-3 business days.`);
+                
+                this.closeWithdrawalModal();
+            },
+            
+            exportTransactions: function() {
+                // In a real app, this would generate and download a CSV/PDF
+                console.log('Exporting transactions...');
+                alert('Your transaction history is being prepared for download.');
+            },
+            
+            addPaymentMethod: function() {
+                // In a real app, this would open a form to add a new payment method
+                alert('Redirecting to add payment method...');
+            }
+        };
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            earningsPage.init();
+        });
+    </script>
+</body>
+</html>

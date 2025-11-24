@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects - Client Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="client-container">
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h1>My Projects</h1>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="clientName">Alex Johnson</span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="client-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+            <a href="projects.html" class="nav-item active">
+                <i class="fas fa-project-diagram"></i>
+                My Projects
+            </a>
+            <a href="create-project.html" class="nav-item">
+                <i class="fas fa-plus"></i>
+                Create Project
+            </a>
+            <a href="developers.html" class="nav-item">
+                <i class="fas fa-search"></i>
+                Find Developers
+            </a>
+            <a href="invoices.html" class="nav-item">
+                <i class="fas fa-file-invoice"></i>
+                Invoices
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                Profile
+            </a>
+        </nav>
+
+        <main class="client-main">
+            <div class="page-header">
+                <div>
+                    <h2>Project Portfolio</h2>
+                    <p style="color: rgba(255,255,255,0.7); margin-top: 0.5rem;">Manage and track all your development projects</p>
+                </div>
+                <button class="btn-primary" onclick="window.location.href='create-project.html'">
+                    <i class="fas fa-plus"></i>
+                    New Project
+                </button>
+            </div>
+
+            <!-- Project Filters -->
+            <div class="filters-section">
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Status:</label>
+                        <select id="statusFilter" onchange="filterProjects()">
+                            <option value="all">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="assigned">Assigned</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Sort By:</label>
+                        <select id="sortFilter" onchange="filterProjects()">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="budget">Budget</option>
+                            <option value="deadline">Deadline</option>
+                        </select>
+                    </div>
+                    <div class="search-group">
+                        <input type="text" id="projectSearch" placeholder="Search projects...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <button class="btn-secondary" onclick="clearFilters()">
+                        <i class="fas fa-times"></i>
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="projects-grid" id="projectsContainer">
+                <div class="project-card" onclick="openProjectModal('project1')">
+                    <div class="project-header">
+                        <div class="project-title">E-commerce Platform</div>
+                        <div class="project-status status-in-progress">In Progress</div>
+                    </div>
+                    <div class="project-description">
+                        Complete e-commerce solution with React frontend, Node.js backend, and MongoDB database. Includes payment integration and admin dashboard.
+                    </div>
+                    <div class="project-footer">
+                        <div>
+                            <span><i class="fas fa-dollar-sign"></i> $8,500</span>
+                            <span style="margin-left: 1rem;"><i class="fas fa-user"></i> Sarah Chen</span>
+                        </div>
+                        <span><i class="fas fa-calendar"></i> Dec 15, 2023</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openProjectModal('project2')">
+                    <div class="project-header">
+                        <div class="project-title">Mobile App UI/UX</div>
+                        <div class="project-status status-completed">Completed</div>
+                    </div>
+                    <div class="project-description">
+                        Fitness tracking mobile application design with complete user flows, wireframes, and interactive prototypes.
+                    </div>
+                    <div class="project-footer">
+                        <div>
+                            <span><i class="fas fa-dollar-sign"></i> $3,200</span>
+                            <span style="margin-left: 1rem;"><i class="fas fa-user"></i> Marcus Rodriguez</span>
+                        </div>
+                        <span><i class="fas fa-calendar"></i> Nov 5, 2023</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openProjectModal('project3')">
+                    <div class="project-header">
+                        <div class="project-title">API Integration</div>
+                        <div class="project-status status-pending">Pending</div>
+                    </div>
+                    <div class="project-description">
+                        Integration of Stripe payment gateway and FedEx shipping APIs into existing e-commerce platform.
+                    </div>
+                    <div class="project-footer">
+                        <div>
+                            <span><i class="fas fa-dollar-sign"></i> $1,500</span>
+                            <span style="margin-left: 1rem;"><i class="fas fa-user"></i> Unassigned</span>
+                        </div>
+                        <span><i class="fas fa-calendar"></i> Jan 10, 2024</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openProjectModal('project4')">
+                    <div class="project-header">
+                        <div class="project-title">Website Redesign</div>
+                        <div class="project-status status-in-progress">In Progress</div>
+                    </div>
+                    <div class="project-description">
+                        Modern responsive website redesign with improved UX, performance optimization, and SEO enhancements.
+                    </div>
+                    <div class="project-footer">
+                        <div>
+                            <span><i class="fas fa-dollar-sign"></i> $4,200</span>
+                            <span style="margin-left: 1rem;"><i class="fas fa-user"></i> David Kim</span>
+                        </div>
+                        <span><i class="fas fa-calendar"></i> Dec 30, 2023</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openProjectModal('project5')">
+                    <div class="project-header">
+                        <div class="project-title">CRM System</div>
+                        <div class="project-status status-assigned">Assigned</div>
+                    </div>
+                    <div class="project-description">
+                        Custom CRM system development with lead management, sales pipeline, and reporting features.
+                    </div>
+                    <div class="project-footer">
+                        <div>
+                            <span><i class="fas fa-dollar-sign"></i> $12,000</span>
+                            <span style="margin-left: 1rem;"><i class="fas fa-user"></i> Team</span>
+                        </div>
+                        <span><i class="fas fa-calendar"></i> Mar 15, 2024</span>
+                    </div>
+                </div>
+
+                <div class="project-card" onclick="openProjectModal('project6')">
+                    <div class="project-header">
+                        <div class="project-title">Mobile App Backend</div>
+                        <div class="project-status status-completed">Completed</div>
+                    </div>
+                    <div class="project-description">
+                        RESTful API development for mobile application with user authentication, data management, and cloud integration.
+                    </div>
+                    <div class="project-footer">
+                        <div>
+                            <span><i class="fas fa-dollar-sign"></i> $5,800</span>
+                            <span style="margin-left: 1rem;"><i class="fas fa-user"></i> Sarah Chen</span>
+                        </div>
+                        <span><i class="fas fa-calendar"></i> Oct 20, 2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State -->
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <i class="fas fa-project-diagram"></i>
+                <h3>No Projects Found</h3>
+                <p>You haven't created any projects yet. Start by creating your first project!</p>
+                <button class="btn-primary" onclick="window.location.href='create-project.html'" style="margin-top: 1.5rem;">
+                    Create Your First Project
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Project Actions Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Project Actions</h3>
+                <span class="close" onclick="closeProjectModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="action-buttons">
+                    <button class="btn-action" onclick="viewProjectDetails()">
+                        <i class="fas fa-eye"></i>
+                        View Details
+                    </button>
+                    <button class="btn-action" onclick="editProject()">
+                        <i class="fas fa-edit"></i>
+                        Edit Project
+                    </button>
+                    <button class="btn-action" onclick="manageTeam()">
+                        <i class="fas fa-users"></i>
+                        Manage Team
+                    </button>
+                    <button class="btn-action btn-danger" onclick="deleteProject()">
+                        <i class="fas fa-trash"></i>
+                        Delete Project
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/projects.js"></script>
+    <script>
+        // Project management functionality
+        function openProjectModal(projectId) {
+            document.getElementById('projectModal').style.display = 'block';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').style.display = 'none';
+        }
+
+        function filterProjects() {
+            const statusFilter = document.getElementById('statusFilter').value;
+            const searchTerm = document.getElementById('projectSearch').value.toLowerCase();
+            const projects = document.querySelectorAll('.project-card');
+            
+            let visibleCount = 0;
+            
+            projects.forEach(project => {
+                const status = project.querySelector('.project-status').textContent.toLowerCase().replace(' ', '-');
+                const title = project.querySelector('.project-title').textContent.toLowerCase();
+                const description = project.querySelector('.project-description').textContent.toLowerCase();
+                
+                const matchesStatus = statusFilter === 'all' || status.includes(statusFilter);
+                const matchesSearch = !searchTerm || title.includes(searchTerm) || description.includes(searchTerm);
+                
+                if (matchesStatus && matchesSearch) {
+                    project.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    project.style.display = 'none';
+                }
+            });
+            
+            // Show empty state if no projects visible
+            document.getElementById('emptyState').style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+
+        function clearFilters() {
+            document.getElementById('statusFilter').value = 'all';
+            document.getElementById('sortFilter').value = 'newest';
+            document.getElementById('projectSearch').value = '';
+            filterProjects();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('projectSearch').addEventListener('input', filterProjects);
+        });
+    </script>
+</body>
+</html>

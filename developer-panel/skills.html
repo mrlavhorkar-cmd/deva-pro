@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills - DevSeva</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="developer-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>DevSeva</span>
+                </div>
+                <small>Developer Service Platform</small>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="projects.html" class="nav-item">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>My Projects</span>
+                </a>
+                <a href="available-projects.html" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Find Work</span>
+                </a>
+                <a href="earnings.html" class="nav-item">
+                    <i class="fas fa-rupee-sign"></i>
+                    <span>Earnings</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="skills.html" class="nav-item active">
+                    <i class="fas fa-tools"></i>
+                    <span>Skills</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer">
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="sidebarUserName">Developer</span>
+                        <span class="user-role">Full Stack Developer</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1>Skills & Technologies</h1>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn-notification">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">2</span>
+                        </button>
+                        <div class="user-dropdown">
+                            <div class="current-user">
+                                <span id="headerUserName">Developer User</span>
+                                <div class="user-avatar small">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer">
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Skills Content -->
+            <main class="dashboard-content">
+                <!-- Skills Overview -->
+                <div class="skills-overview">
+                    <div class="overview-card">
+                        <div class="overview-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="overview-info">
+                            <h3 id="totalSkills">0</h3>
+                            <p>Total Skills</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="overview-info">
+                            <h3 id="expertSkills">0</h3>
+                            <p>Expert Level</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="overview-info">
+                            <h3 id="inDemandSkills">0</h3>
+                            <p>In Demand</p>
+                        </div>
+                    </div>
+                    <div class="overview-card">
+                        <div class="overview-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="overview-info">
+                            <h3 id="skillScore">0%</h3>
+                            <p>Profile Score</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add New Skill -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Add New Skill</h3>
+                        <p>Keep your skills updated to get more relevant projects</p>
+                    </div>
+                    <div class="add-skill-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="skillName">Skill Name</label>
+                                <input type="text" id="skillName" placeholder="e.g., React.js, Python, MongoDB...">
+                            </div>
+                            <div class="form-group">
+                                <label for="skillCategory">Category</label>
+                                <select id="skillCategory">
+                                    <option value="">Select Category</option>
+                                    <option value="frontend">Frontend Development</option>
+                                    <option value="backend">Backend Development</option>
+                                    <option value="database">Database</option>
+                                    <option value="mobile">Mobile Development</option>
+                                    <option value="devops">DevOps</option>
+                                    <option value="design">UI/UX Design</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="skillLevel">Proficiency Level</label>
+                                <select id="skillLevel">
+                                    <option value="beginner">Beginner</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                    <option value="expert">Expert</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn-primary" onclick="skillsPage.addSkill()">
+                                <i class="fas fa-plus"></i>
+                                Add Skill
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Current Skills -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Your Skills</h3>
+                        <p>Manage and organize your technical skills</p>
+                    </div>
+                    <div class="skills-categories">
+                        <!-- Skills will be loaded by category -->
+                    </div>
+                </div>
+
+                <!-- Skill Recommendations -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Recommended Skills</h3>
+                        <p>Skills in high demand that match your profile</p>
+                    </div>
+                    <div class="recommended-skills" id="recommendedSkills">
+                        <!-- Recommended skills will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Skill Analytics -->
+                <div class="section">
+                    <div class="section-header">
+                        <h3>Skill Analytics</h3>
+                        <p>Understand how your skills compare to market demand</p>
+                    </div>
+                    <div class="skill-analytics">
+                        <div class="analytics-chart">
+                            <div class="chart-placeholder">
+                                <i class="fas fa-chart-pie"></i>
+                                <p>Skill demand analytics will be displayed here</p>
+                            </div>
+                        </div>
+                        <div class="analytics-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Skills Match Rate</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 75%"></div>
+                                </div>
+                                <span class="stat-value">75%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Market Demand</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 85%"></div>
+                                </div>
+                                <span class="stat-value">85%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Profile Completeness</span>
+                                <div class="stat-bar">
+                                    <div class="stat-fill" style="width: 90%"></div>
+                                </div>
+                                <span class="stat-value">90%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Edit Skill Modal -->
+    <div id="editSkillModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Skill</h3>
+                <span class="close" onclick="skillsPage.closeEditModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="editSkillForm">
+                    <input type="hidden" id="editSkillId">
+                    <div class="form-group">
+                        <label for="editSkillName">Skill Name</label>
+                        <input type="text" id="editSkillName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSkillCategory">Category</label>
+                        <select id="editSkillCategory" required>
+                            <option value="frontend">Frontend Development</option>
+                            <option value="backend">Backend Development</option>
+                            <option value="database">Database</option>
+                            <option value="mobile">Mobile Development</option>
+                            <option value="devops">DevOps</option>
+                            <option value="design">UI/UX Design</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSkillLevel">Proficiency Level</label>
+                        <select id="editSkillLevel" required>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                            <option value="expert">Expert</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="editSkillExperience">Years of Experience</label>
+                        <input type="number" id="editSkillExperience" min="0" max="50" step="0.5">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="skillsPage.closeEditModal()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            Update Skill
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/skills.js"></script>
+</body>
+</html>

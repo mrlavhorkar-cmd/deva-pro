@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Project - Client Panel</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="client-container">
+        <header class="header">
+            <div class="header-left">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h1>Create Project</h1>
+            </div>
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="clientName">Alex Johnson</span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <button class="btn-logout" id="logoutBtn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <nav class="client-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+            <a href="projects.html" class="nav-item">
+                <i class="fas fa-project-diagram"></i>
+                My Projects
+            </a>
+            <a href="create-project.html" class="nav-item active">
+                <i class="fas fa-plus"></i>
+                Create Project
+            </a>
+            <a href="developers.html" class="nav-item">
+                <i class="fas fa-search"></i>
+                Find Developers
+            </a>
+            <a href="invoices.html" class="nav-item">
+                <i class="fas fa-file-invoice"></i>
+                Invoices
+            </a>
+            <a href="profile.html" class="nav-item">
+                <i class="fas fa-user"></i>
+                Profile
+            </a>
+        </nav>
+
+        <main class="client-main">
+            <div class="page-header">
+                <div>
+                    <h2>Create New Project</h2>
+                    <p style="color: rgba(255,255,255,0.7); margin-top: 0.5rem;">Fill in the details to start your new development project</p>
+                </div>
+                <button class="btn-secondary" onclick="window.location.href='projects.html'">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Projects
+                </button>
+            </div>
+
+            <div class="form-container">
+                <form id="projectForm" class="project-form">
+                    <div class="form-section">
+                        <h3><i class="fas fa-info-circle" style="margin-right: 0.5rem;"></i> Project Basic Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="projectTitle">Project Title *</label>
+                            <input type="text" id="projectTitle" required placeholder="e.g., E-commerce Website Development">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="projectDescription">Project Description *</label>
+                            <textarea id="projectDescription" required rows="4" placeholder="Describe your project requirements, goals, and any specific features needed..."></textarea>
+                            <small style="color: rgba(255,255,255,0.6); display: block; margin-top: 0.5rem;">Be as detailed as possible to attract the right developers</small>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="projectBudget">Budget ($) *</label>
+                                <input type="number" id="projectBudget" required min="0" placeholder="e.g., 5000" step="100">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="projectDeadline">Deadline</label>
+                                <input type="date" id="projectDeadline">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-cogs" style="margin-right: 0.5rem;"></i> Technical Requirements</h3>
+                        
+                        <div class="form-group">
+                            <label for="projectTechnologies">Required Technologies & Skills</label>
+                            <div class="tags-input">
+                                <div id="technologyTags" class="tags-container">
+                                    <!-- Tags will be added here dynamically -->
+                                </div>
+                                <input type="text" id="technologyInput" placeholder="Add technology (press Enter)">
+                            </div>
+                            <small style="color: rgba(255,255,255,0.6);">Press Enter to add multiple technologies. This helps match your project with skilled developers.</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="projectCategory">Project Category</label>
+                            <select id="projectCategory">
+                                <option value="">Select Category</option>
+                                <option value="web-development">Web Development</option>
+                                <option value="mobile-app">Mobile App</option>
+                                <option value="ecommerce">E-commerce</option>
+                                <option value="cms">CMS Development</option>
+                                <option value="api">API Development</option>
+                                <option value="database">Database Design</option>
+                                <option value="ui-ux">UI/UX Design</option>
+                                <option value="devops">DevOps & Infrastructure</option>
+                                <option value="ai-ml">AI/ML Development</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="projectComplexity">Project Complexity</label>
+                            <select id="projectComplexity">
+                                <option value="simple">Simple</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="complex">Complex</option>
+                                <option value="enterprise">Enterprise</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3><i class="fas fa-tasks" style="margin-right: 0.5rem;"></i> Additional Information</h3>
+                        
+                        <div class="form-group">
+                            <label for="projectFiles">Attach Files (Optional)</label>
+                            <div class="file-upload">
+                                <input type="file" id="projectFiles" multiple style="display: none;">
+                                <label for="projectFiles" class="file-upload-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Choose Files or Drag & Drop</span>
+                                    <small>Supports PDF, DOC, images, and design files</small>
+                                </label>
+                                <div id="fileList" class="file-list"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="projectPriority">Priority Level</label>
+                                <select id="projectPriority">
+                                    <option value="low">Low</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="high">High</option>
+                                    <option value="urgent">Urgent</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="teamSize">Preferred Team Size</label>
+                                <select id="teamSize">
+                                    <option value="1">Single Developer</option>
+                                    <option value="2-3" selected>Small Team (2-3)</option>
+                                    <option value="4-6">Medium Team (4-6)</option>
+                                    <option value="7+">Large Team (7+)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="requireProposal" checked>
+                                <span>Require developers to submit detailed proposals</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="ndaRequired">
+                                <span>Require NDA (Non-Disclosure Agreement)</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="milestonePayments" checked>
+                                <span>Enable milestone-based payments</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="window.location.href='projects.html'">
+                            <i class="fas fa-times"></i>
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-rocket"></i>
+                            Create Project & Post
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/create-project.js"></script>
+    <script>
+        // Technology tags functionality
+        const technologyTags = [];
+        const tagsContainer = document.getElementById('technologyTags');
+        const technologyInput = document.getElementById('technologyInput');
+
+        technologyInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const tech = technologyInput.value.trim();
+                if (tech && !technologyTags.includes(tech)) {
+                    technologyTags.push(tech);
+                    renderTags();
+                    technologyInput.value = '';
+                }
+            }
+        });
+
+        function renderTags() {
+            tagsContainer.innerHTML = '';
+            technologyTags.forEach((tech, index) => {
+                const tag = document.createElement('div');
+                tag.className = 'tag';
+                tag.innerHTML = `
+                    ${tech}
+                    <span class="tag-remove" onclick="removeTag(${index})">×</span>
+                `;
+                tagsContainer.appendChild(tag);
+            });
+        }
+
+        function removeTag(index) {
+            technologyTags.splice(index, 1);
+            renderTags();
+        }
+
+        // File upload functionality
+        const projectFiles = document.getElementById('projectFiles');
+        const fileList = document.getElementById('fileList');
+
+        projectFiles.addEventListener('change', function(e) {
+            fileList.innerHTML = '';
+            Array.from(e.target.files).forEach(file => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <span>${file.name}</span>
+                    <span>${(file.size / 1024 / 1024).toFixed(2)} MB</span>
+                `;
+                fileList.appendChild(fileItem);
+            });
+        });
+
+        // Form submission
+        document.getElementById('projectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Form validation
+            const title = document.getElementById('projectTitle').value;
+            const description = document.getElementById('projectDescription').value;
+            const budget = document.getElementById('projectBudget').value;
+            
+            if (!title || !description || !budget) {
+                alert('Please fill in all required fields');
+                return;
+            }
+
+            // Simulate form submission
+            const formData = {
+                title,
+                description,
+                budget,
+                deadline: document.getElementById('projectDeadline').value,
+                technologies: technologyTags,
+                category: document.getElementById('projectCategory').value,
+                files: projectFiles.files
+            };
+
+            console.log('Project Data:', formData);
+            
+            // Show success message
+            alert('Project created successfully! Redirecting to projects page...');
+            window.location.href = 'projects.html';
+        });
+
+        // Drag and drop functionality
+        const fileUpload = document.querySelector('.file-upload');
+        
+        fileUpload.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            fileUpload.style.borderColor = 'var(--accent)';
+            fileUpload.style.background = 'rgba(255, 255, 255, 0.15)';
+        });
+
+        fileUpload.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            fileUpload.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+            fileUpload.style.background = 'rgba(255, 255, 255, 0.05)';
+        });
+
+        fileUpload.addEventListener('drop', function(e) {
+            e.preventDefault();
+            fileUpload.style.borderColor = 'rgba(255, 255, 255, 0.3)';
+            fileUpload.style.background = 'rgba(255, 255, 255, 0.05)';
+            
+            projectFiles.files = e.dataTransfer.files;
+            const event = new Event('change');
+            projectFiles.dispatchEvent(event);
+        });
+    </script>
+</body>
+</html>

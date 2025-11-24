@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details - DevSeva</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="developer-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-code"></i>
+                    <span>DevSeva</span>
+                </div>
+                <small>Developer Service Platform</small>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="projects.html" class="nav-item">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>My Projects</span>
+                </a>
+                <a href="available-projects.html" class="nav-item">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Find Work</span>
+                </a>
+                <a href="earnings.html" class="nav-item">
+                    <i class="fas fa-rupee-sign"></i>
+                    <span>Earnings</span>
+                </a>
+                <a href="messages.html" class="nav-item">
+                    <i class="fas fa-comments"></i>
+                    <span>Messages</span>
+                </a>
+                <a href="skills.html" class="nav-item">
+                    <i class="fas fa-tools"></i>
+                    <span>Skills</span>
+                </a>
+                <a href="profile.html" class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer">
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="sidebarUserName">Developer</span>
+                        <span class="user-role">Full Stack Developer</span>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="breadcrumb">
+                        <a href="projects.html">My Projects</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span id="projectTitleBreadcrumb">Project Details</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="btn-notification">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge">2</span>
+                        </button>
+                        <div class="user-dropdown">
+                            <div class="current-user">
+                                <span id="headerUserName">Developer User</span>
+                                <div class="user-avatar small">
+                                    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=developer" alt="Developer">
+                                </div>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Project Details Content -->
+            <main class="dashboard-content">
+                <div class="project-details-container">
+                    <!-- Project Header -->
+                    <div class="project-header">
+                        <div class="project-title-section">
+                            <h1 id="projectTitle">Project Title</h1>
+                            <div class="project-meta">
+                                <span class="project-status" id="projectStatus">In Progress</span>
+                                <span class="project-budget" id="projectBudget">₹0</span>
+                                <span class="project-category" id="projectCategory">Web Development</span>
+                            </div>
+                        </div>
+                        <div class="project-actions">
+                            <button class="btn-secondary" onclick="projectDetails.goBack()">
+                                <i class="fas fa-arrow-left"></i>
+                                Back
+                            </button>
+                            <button class="btn-action" onclick="projectDetails.sendMessage()">
+                                <i class="fas fa-comment"></i>
+                                Message
+                            </button>
+                            <button class="btn-primary" id="actionButton" onclick="projectDetails.handleMainAction()">
+                                <i class="fas fa-play"></i>
+                                Start Work
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Project Overview -->
+                    <div class="project-overview">
+                        <div class="overview-main">
+                            <!-- Project Description -->
+                            <div class="project-section">
+                                <h3>Project Description</h3>
+                                <div class="project-description" id="projectDescription">
+                                    Loading project description...
+                                </div>
+                            </div>
+
+                            <!-- Project Requirements -->
+                            <div class="project-section">
+                                <h3>Requirements & Specifications</h3>
+                                <div class="requirements-list" id="requirementsList">
+                                    <!-- Requirements will be loaded here -->
+                                </div>
+                            </div>
+
+                            <!-- Project Timeline -->
+                            <div class="project-section">
+                                <h3>Project Timeline</h3>
+                                <div class="timeline" id="projectTimeline">
+                                    <!-- Timeline will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="overview-sidebar">
+                            <!-- Client Information -->
+                            <div class="info-card">
+                                <h4>Client Information</h4>
+                                <div class="client-info" id="clientInfo">
+                                    <!-- Client info will be loaded here -->
+                                </div>
+                            </div>
+
+                            <!-- Project Details -->
+                            <div class="info-card">
+                                <h4>Project Details</h4>
+                                <div class="project-details-list" id="projectDetailsList">
+                                    <!-- Project details will be loaded here -->
+                                </div>
+                            </div>
+
+                            <!-- Technical Stack -->
+                            <div class="info-card">
+                                <h4>Technical Stack</h4>
+                                <div class="technologies-list" id="technologiesList">
+                                    <!-- Technologies will be loaded here -->
+                                </div>
+                            </div>
+
+                            <!-- Quick Actions -->
+                            <div class="info-card">
+                                <h4>Quick Actions</h4>
+                                <div class="quick-actions">
+                                    <button class="btn-action full" onclick="projectDetails.updateProgress()">
+                                        <i class="fas fa-tasks"></i>
+                                        Update Progress
+                                    </button>
+                                    <button class="btn-action full" onclick="projectDetails.submitWork()">
+                                        <i class="fas fa-paper-plane"></i>
+                                        Submit Work
+                                    </button>
+                                    <button class="btn-action full" onclick="projectDetails.requestExtension()">
+                                        <i class="fas fa-calendar-plus"></i>
+                                        Request Extension
+                                    </button>
+                                    <button class="btn-action full" onclick="projectDetails.generateInvoice()">
+                                        <i class="fas fa-file-invoice"></i>
+                                        Generate Invoice
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project Progress -->
+                    <div class="project-section">
+                        <div class="section-header">
+                            <h3>Project Progress</h3>
+                            <span class="progress-text" id="progressText">0% Complete</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-milestones" id="progressMilestones">
+                            <!-- Milestones will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Project Files -->
+                    <div class="project-section">
+                        <div class="section-header">
+                            <h3>Project Files</h3>
+                            <button class="btn-primary" onclick="projectDetails.uploadFile()">
+                                <i class="fas fa-upload"></i>
+                                Upload File
+                            </button>
+                        </div>
+                        <div class="files-grid" id="projectFiles">
+                            <!-- Files will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Project Discussion -->
+                    <div class="project-section">
+                        <div class="section-header">
+                            <h3>Discussion & Updates</h3>
+                        </div>
+                        <div class="discussion-thread" id="discussionThread">
+                            <!-- Discussion messages will be loaded here -->
+                        </div>
+                        <div class="discussion-input">
+                            <textarea placeholder="Add an update or comment..." id="discussionInput"></textarea>
+                            <button class="btn-primary" onclick="projectDetails.postUpdate()">
+                                <i class="fas fa-paper-plane"></i>
+                                Post Update
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Update Progress Modal -->
+    <div id="progressModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Project Progress</h3>
+                <span class="close" onclick="projectDetails.closeProgressModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="progressForm">
+                    <div class="form-group">
+                        <label for="progressPercentage">Progress Percentage</label>
+                        <input type="range" id="progressPercentage" min="0" max="100" value="0">
+                        <div class="range-value">
+                            <span id="progressValue">0%</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="progressUpdate">Progress Update</label>
+                        <textarea id="progressUpdate" rows="4" placeholder="Describe what you've completed..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="nextSteps">Next Steps</label>
+                        <textarea id="nextSteps" rows="3" placeholder="What are you planning to work on next?"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="projectDetails.closeProgressModal()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn-primary">
+                            Update Progress
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/project-details.js"></script>
+</body>
+</html>
